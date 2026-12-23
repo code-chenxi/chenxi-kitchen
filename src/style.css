@@ -622,3 +622,15 @@ html[data-theme='dark'] .timer-btn:hover, html[data-theme='dark'] .timer-btn.run
 }
 
 [data-theme='dark'] .scale-name.ok { color: #a8b8cc; }
+
+@media (max-width: 720px) {
+  .topbar { gap: 8px; }
+  .brand { gap: 7px; flex: none; }
+  .nav { gap: 0; margin-left: auto; }
+  .nav a { padding: 7px 6px; font-size: 13px; white-space: nowrap; }
+  .nav a[href*='github.com'] { display: none; }
+  .theme-btn { flex: none; }
+}
+@media (max-width: 720px) {
+  .brand-text { display: none; }
+}
