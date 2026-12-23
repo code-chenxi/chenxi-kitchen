@@ -670,3 +670,24 @@ input[type='checkbox'] { accent-color: var(--accent); }
   .skeleton-cover, .skeleton-line { animation: skeleton-pulse 1.2s ease-in-out infinite alternate; }
   @keyframes skeleton-pulse { from { opacity: 0.55; } to { opacity: 1; } }
 }
+
+/* ---------- 本周菜单 ---------- */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+.menu-day {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px; min-height: 110px;
+}
+.menu-day.empty { opacity: 0.65; }
+.menu-day h2 { font-size: 16px; margin: 0 0 12px; }
+.menu-entry { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px dashed var(--border); }
+.menu-entry a { color: var(--text); text-decoration: none; font-weight: 600; flex: 1; min-width: 0; }
+.menu-actions { display: inline-flex; gap: 2px; }
+.menu-actions button {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  width: 28px; height: 28px; border-radius: 7px; font-size: 12px;
+}
+.menu-actions button:hover { background: var(--surface-2); color: var(--accent-strong); }
+@media (max-width: 720px) {
+  .nav { overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .nav::-webkit-scrollbar { display: none; }
+}

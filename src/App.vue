@@ -18,6 +18,7 @@ const page = computed(() => {
   const h = route.value.replace(/^#/, '')
   if (h.startsWith('/recipe/')) return { name: 'detail', slug: decodeURIComponent(h.slice(8)) }
   if (h === '/taste') return { name: 'taste' }
+  if (h === '/menu') return { name: 'menu' }
   if (h === '/tips') return { name: 'tips' }
   if (h === '/reference') return { name: 'reference' }
   if (h.startsWith('/reference/')) return { name: 'ref-detail', slug: decodeURIComponent(h.slice(11)) }
@@ -25,7 +26,7 @@ const page = computed(() => {
 })
 const current = computed(() => recipes.find((r) => r.slug === page.value.slug && !r.placeholder))
 watch([page, current], () => {
-  const titles = { reference: '参考菜谱库 · 晨曦的厨房', 'ref-detail': '参考菜谱 · 晨曦的厨房', home: '晨曦的厨房 · chenxi-kitchen', taste: '口味档案 · 晨曦的厨房', tips: '厨房技巧 · 晨曦的厨房' }
+  const titles = { reference: '参考菜谱库 · 晨曦的厨房', 'ref-detail': '参考菜谱 · 晨曦的厨房', home: '晨曦的厨房 · chenxi-kitchen', taste: '口味档案 · 晨曦的厨房', menu: '本周菜单 · 晨曦的厨房', tips: '厨房技巧 · 晨曦的厨房' }
   document.title = page.value.name === 'detail'
     ? `${current.value?.title || '菜谱'} · 晨曦的厨房`
     : titles[page.value.name]
@@ -335,6 +336,46 @@ const refRelated = computed(() => {
     .slice(0, 3)
 })
 
+// ---------- 本周菜单 ----------
+const DAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+const menu = ref([])
+try { menu.value = JSON.parse(localStorage.getItem('chenxi-kitchen-menu') || '[]') } catch {}
+function saveMenu() { try { localStorage.setItem('chenxi-kitchen-menu', JSON.stringify(menu.value)) } catch {} }
+function addToMenu(kind, slug, title) {
+  const day = (new Date().getDay() + 6) % 7
+  if (menu.value.some((e) => e.kind === kind && e.slug === slug && e.day === day)) {
+    showToast(`「${title}」今天已经在菜单里了`)
+    return
+  }
+  menu.value = [...menu.value, { day, kind, slug, title }]
+  saveMenu()
+  showToast(`已加入${DAYS[day]}菜单`)
+}
+function removeFromMenu(i) { menu.value = menu.value.filter((_, x) => x !== i); saveMenu() }
+function moveMenu(i, delta) {
+  const e = menu.value[i]
+  e.day = (e.day + delta + 7) % 7
+  menu.value = [...menu.value]
+  saveMenu()
+}
+const menuByDay = computed(() => DAYS.map((d, i) => ({
+  day: d,
+  entries: menu.value.map((e, idx) => ({ ...e, idx })).filter((e) => e.day === i),
+})))
+async function copyMenuShopping() {
+  const lines = ['本周菜单购物清单', '']
+  for (const e of menu.value) {
+    lines.push(`【${DAYS[e.day]}】${e.title}${e.kind === 'ref' ? '（参考菜，用量见详情）' : ''}`)
+    if (e.kind === 'mine') {
+      const r = recipes.find((x) => x.slug === e.slug)
+      if (r) for (const g of r.ingredients) for (const item of g.items) lines.push(`- ${item}`)
+    }
+    lines.push('')
+  }
+  try { await navigator.clipboard.writeText(lines.join('\n')); showToast('购物清单已复制') }
+  catch { showToast('复制失败，浏览器不允许') }
+}
+
 // ---------- 参考菜谱库（HowToCook，懒加载，与我的菜谱隔离） ----------
 const refIndex = ref(null)
 const refLoading = ref(false)
@@ -529,6 +570,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
     <nav class="nav" @click="$event.target.closest('a')?.blur()">
       <a href="#/" :class="{ active: page.name === 'home' || page.name === 'detail' }">菜谱库</a>
       <a href="#/reference" :class="{ active: page.name.startsWith('ref') }">参考菜谱库</a>
+      <a href="#/menu" :class="{ active: page.name === 'menu' }">本周菜单</a>
       <a href="#/tips" :class="{ active: page.name === 'tips' }">厨房技巧</a>
       <a href="#/taste" :class="{ active: page.name === 'taste' }">口味档案</a>
       <a href="https://github.com/code-chenxi/chenxi-kitchen" target="_blank" rel="noreferrer">GitHub</a>
@@ -676,6 +718,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
             <button class="btn ghost" @click="resetSteps">重置</button>
           </template>
           <span class="bar-actions">
+            <button class="btn ghost" @click="addToMenu('mine', current.slug, current.title)">＋ 本周菜单</button>
             <button class="btn ghost" @click="copyShoppingList">🛒 购物清单</button>
             <button class="btn ghost" @click="copyShareLink">🔗 分享</button>
             <button class="btn ghost" @click="printPage">🖨 打印</button>
@@ -888,6 +931,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         </div>
         <div class="cooking-bar">
           <a class="btn primary" :href="issueUrl(refDetail)" target="_blank" rel="noreferrer">＋ 加入我的待尝试</a>
+          <button class="btn" @click="addToMenu('ref', refDetail.slug, refDetail.title)">＋ 本周菜单</button>
           <span class="ref-note">会跳到 GitHub 预填一个 Issue，确认后创建</span>
         </div>
         <div class="cooking-bar">
@@ -933,6 +977,40 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
     </template>
 
     <TipsPage v-else-if="page.name === 'tips'" />
+
+    <template v-else-if="page.name === 'menu'">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>本周菜单</h1>
+          <p>在菜谱详情点「＋ 本周菜单」排进来，只存本机。排好了一键汇总购物清单。</p>
+        </div>
+        <p class="hero-stats">已排 <strong>{{ menu.length }}</strong> 道</p>
+      </section>
+      <div v-if="menu.length" class="cooking-bar">
+        <button class="btn primary" @click="copyMenuShopping">🛒 汇总购物清单</button>
+        <button class="btn ghost" @click="menu = []; saveMenu()">清空本周</button>
+      </div>
+      <section v-if="menu.length" class="menu-grid">
+        <div v-for="g in menuByDay" :key="g.day" class="menu-day" :class="{ empty: !g.entries.length }">
+          <h2>{{ g.day }}</h2>
+          <div v-for="e in g.entries" :key="e.idx" class="menu-entry">
+            <a :href="e.kind === 'mine' ? `#/recipe/${e.slug}` : `#/reference/${e.slug}`">{{ e.title }}</a>
+            <span class="badge ref-badge static">{{ e.kind === 'mine' ? '我的' : '参考' }}</span>
+            <span class="menu-actions">
+              <button aria-label="挪到前一天" @click="moveMenu(e.idx, -1)">◀</button>
+              <button aria-label="挪到后一天" @click="moveMenu(e.idx, 1)">▶</button>
+              <button aria-label="移除" @click="removeFromMenu(e.idx)">✕</button>
+            </span>
+          </div>
+          <p v-if="!g.entries.length" class="dim">还没排</p>
+        </div>
+      </section>
+      <section v-else class="empty">
+        <div class="empty-icon">🗓️</div>
+        <p>本周还没排菜。去菜谱库或参考库挑几道加入吧。</p>
+        <a class="btn" href="#/">去菜谱库</a>
+      </section>
+    </template>
 
     <TastePage v-else :cook-log="cookLog" />
   </main>
