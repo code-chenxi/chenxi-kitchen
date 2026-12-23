@@ -31,18 +31,19 @@ function toggleTheme() {
 const query = ref('')
 const preset = ref('全部')
 const activeTag = ref('')
-const presets = ['全部', '已实测', '待尝试', '快手', '下饭', '清淡好洗']
+const presets = ['全部', '已实测', '待尝试', '快手', '下饭', '清淡好洗', '收藏']
 
 const testedCount = computed(() => recipes.filter((r) => r.status === '已实测').length)
 const toTryCount = computed(() => recipes.filter((r) => r.status === '待尝试').length)
 
-function matchPreset(r) {
-  switch (preset.value) {
+function matchPreset(r, p = preset.value) {
+  switch (p) {
     case '已实测': return r.status === '已实测'
     case '待尝试': return r.status === '待尝试'
     case '快手': return r.minutes != null && r.minutes <= 30
     case '下饭': return r.tags.includes('下饭菜')
     case '清淡好洗': return r.cleanup === '好洗'
+    case '收藏': return favorites.value.includes(r.slug)
     default: return true
   }
 }
@@ -59,6 +60,71 @@ function resetFilters() {
   query.value = ''
   preset.value = '全部'
   activeTag.value = ''
+}
+
+// 排序
+const sortBy = ref('default')
+const sortOptions = [
+  { value: 'default', label: '默认排序' },
+  { value: 'recent', label: '最近做过' },
+  { value: 'quick', label: '耗时最短' },
+  { value: 'often', label: '做过最多' },
+  { value: 'rating', label: '评分最高' },
+]
+const sorted = computed(() => {
+  const list = [...filtered.value]
+  const by = {
+    recent: (a, b) => (b.lastCooked || '').localeCompare(a.lastCooked || ''),
+    quick: (a, b) => (a.minutes ?? 999) - (b.minutes ?? 999),
+    often: (a, b) => b.timesCooked - a.timesCooked,
+    rating: (a, b) => (b.rating ?? -1) - (a.rating ?? -1),
+  }[sortBy.value]
+  return by ? list.sort(by) : list
+})
+
+// 筛选计数
+const presetCount = (p) => recipes.filter((r) => matchPreset(r, p)).length
+const tagCount = (t) => recipes.filter((r) => r.tags.includes(t)).length
+
+// 收藏
+const favorites = ref([])
+try { favorites.value = JSON.parse(localStorage.getItem('chenxi-kitchen-favorites') || '[]') } catch {}
+function toggleFav(r, e) {
+  e?.stopPropagation()
+  favorites.value = favorites.value.includes(r.slug)
+    ? favorites.value.filter((x) => x !== r.slug)
+    : [...favorites.value, r.slug]
+  try { localStorage.setItem('chenxi-kitchen-favorites', JSON.stringify(favorites.value)) } catch {}
+}
+const isFav = (r) => favorites.value.includes(r.slug)
+
+// 搜索高亮（转义后包 mark）
+function highlight(text) {
+  const esc = text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+  const q = query.value.trim()
+  if (!q) return esc
+  const qe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return esc.replace(new RegExp(qe, 'gi'), (m) => `<mark>${m}</mark>`)
+}
+
+// 今天吃什么：已实测优先，避开忌口
+const draw = ref(null)
+const drawing = ref(false)
+function drawDish() {
+  const banned = ['冬瓜', '绿叶菜']
+  const ok = recipes.filter(
+    (r) => !r.placeholder && !banned.some((b) => r.title.includes(b) || r.tags.includes(b)),
+  )
+  const pool = ok.filter((r) => r.status === '已实测')
+  const from = pool.length ? pool : ok
+  if (!from.length) { showToast('还没有可抽的菜，先入仓一道已实测的'); return }
+  drawing.value = true
+  draw.value = null
+  let ticks = 0
+  const iv = setInterval(() => {
+    draw.value = from[Math.floor(Math.random() * from.length)]
+    if (++ticks > 9) { clearInterval(iv); drawing.value = false }
+  }, 90)
 }
 
 // 占位卡提示
@@ -289,25 +355,51 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <input v-model="query" type="search" placeholder="搜菜名、标签、食材…" aria-label="搜索菜谱" />
           <button v-if="query" class="clear" aria-label="清空搜索" @click="query = ''">✕</button>
         </div>
-        <div class="chips" role="tablist" aria-label="筛选">
-          <button
-            v-for="p in presets" :key="p"
-            class="chip" :class="{ active: preset === p }"
-            @click="preset = p"
-          >{{ p }}</button>
+        <div class="toolbar-row">
+          <div class="chips" role="tablist" aria-label="筛选">
+            <button
+              v-for="p in presets" :key="p"
+              class="chip" :class="{ active: preset === p }"
+              @click="preset = p"
+            >{{ p }}<span class="chip-count">{{ presetCount(p) }}</span></button>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn draw-btn" @click="drawDish">🎲 今天吃什么</button>
+            <select v-model="sortBy" class="sort-select" aria-label="排序方式">
+              <option v-for="o in sortOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
+            </select>
+          </div>
+        </div>
+        <div v-if="draw" class="draw-card" :class="{ drawing }">
+          <img v-if="draw.cover" :src="draw.cover" :alt="draw.title" />
+          <div v-else class="draw-fallback">{{ draw.title.replace(/^家常/, '').slice(0, 1) }}</div>
+          <div class="draw-info">
+            <span>{{ drawing ? '抽签中…' : '今天就吃它' }}</span>
+            <strong>{{ draw.title }}</strong>
+            <span>{{ draw.time }} · {{ draw.status }} · 洗碗{{ draw.cleanup || '未知' }}</span>
+          </div>
+          <div v-if="!drawing" class="draw-actions">
+            <button class="btn primary" @click="openRecipe(draw)">就它了</button>
+            <button class="btn" @click="drawDish">再抽一次</button>
+            <button class="btn ghost" @click="draw = null">收起</button>
+          </div>
         </div>
         <div class="chips tags">
           <button
             v-for="t in allTags" :key="t"
             class="chip small" :class="{ active: activeTag === t }"
             @click="activeTag = activeTag === t ? '' : t"
-          ># {{ t }}</button>
+          ># {{ t }} · {{ tagCount(t) }}</button>
         </div>
       </section>
 
-      <section v-if="filtered.length" class="grid">
+      <p class="result-count">
+        显示 {{ sorted.length }} 道<template v-if="preset !== '全部' || activeTag || query">
+          · <button class="link-btn" @click="resetFilters">清掉筛选</button></template>
+      </p>
+      <section v-if="sorted.length" class="grid">
         <article
-          v-for="(r, i) in filtered" :key="r.slug" :style="{ animationDelay: Math.min(i, 8) * 60 + 'ms' }"
+          v-for="(r, i) in sorted" :key="r.slug" :style="{ animationDelay: Math.min(i, 8) * 60 + 'ms' }"
           class="card" :class="{ placeholder: r.placeholder }"
           tabindex="0" role="button"
           :aria-label="r.placeholder ? `${r.title}，还没写配方` : `打开${r.title}`"
@@ -317,12 +409,17 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
             <img v-if="r.cover" :src="r.cover" :alt="r.title" loading="lazy" />
             <div v-else class="cover-fallback"><span>{{ r.title.replace(/^家常/, '').slice(0, 1) }}</span></div>
             <span class="badge" :class="r.status === '已实测' ? 'tested' : 'totry'">{{ r.status }}</span>
+            <button
+              v-if="!r.placeholder" class="fav-btn" :class="{ on: isFav(r) }"
+              :aria-label="isFav(r) ? `取消收藏${r.title}` : `收藏${r.title}`"
+              @click="toggleFav(r, $event)"
+            >{{ isFav(r) ? '★' : '☆' }}</button>
           </div>
           <div class="card-body">
-            <h2>{{ r.title }}</h2>
-            <p class="excerpt">{{ r.excerpt }}</p>
+            <h2 v-html="highlight(r.title)"></h2>
+            <p class="excerpt" v-html="highlight(r.excerpt)"></p>
             <div class="tag-row">
-              <span v-for="t in r.tags" :key="t" class="tag">{{ t }}</span>
+              <span v-for="t in r.tags" :key="t" class="tag" v-html="highlight(t)"></span>
             </div>
             <div class="meta-row">
               <span v-if="r.time">⏱ {{ r.time }}</span>
@@ -343,6 +440,9 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         <p v-if="preset === '清淡好洗' && !query && !activeTag">
           还没有清淡好洗的菜入仓，等第一道。
         </p>
+        <p v-else-if="preset === '收藏' && !query && !activeTag">
+          还没收藏。点卡片右上角的 ☆，常做的菜放这里。
+        </p>
         <p v-else>没找到符合的菜，换个关键词或清掉筛选试试。</p>
         <button class="btn" @click="resetFilters">看全部菜谱</button>
       </section>
@@ -356,7 +456,12 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <img :src="current.cover" :alt="current.title" />
           <span class="badge" :class="current.status === '已实测' ? 'tested' : 'totry'">{{ current.status }}</span>
         </div>
-        <h1>{{ current.title }}</h1>
+        <div class="detail-title-row">
+          <h1>{{ current.title }}</h1>
+          <button class="fav-btn detail" :class="{ on: isFav(current) }"
+            :aria-label="isFav(current) ? '取消收藏' : '收藏这道菜'"
+            @click="toggleFav(current, $event)">{{ isFav(current) ? '★ 已收藏' : '☆ 收藏' }}</button>
+        </div>
         <div class="tag-row">
           <span v-for="t in current.tags" :key="t" class="tag">{{ t }}</span>
         </div>
