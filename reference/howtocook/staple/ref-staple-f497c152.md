@@ -33,7 +33,9 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 - 蒜 10g。
 - 菜刀
 
-## 准备
+## 步骤
+
+### 准备动作
 
 1. 将豆角切成 5cm - 6cm 的小段。
 2. 将葱切成 1cm - 2cm 小段。
@@ -62,10 +64,6 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 
 19. 使用筷子不断翻炒，将菜与肉均匀搅拌。
 20. 关火
-
-## 步骤
-
-
 
 ## 火候要点
 

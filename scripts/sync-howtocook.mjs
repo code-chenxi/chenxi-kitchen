@@ -88,7 +88,7 @@ function splitSections(text) {
   return sections
 }
 const listItems = (lines) =>
-  lines.map((l) => l.match(/^\s*[-*]\s+(.*)$/)?.[1]?.trim()).filter(Boolean)
+  lines.map((l) => l.match(/^\s*[-*+]\s+(.*)$/)?.[1]?.trim()).filter(Boolean)
 
 function convert(file) {
   const { path, text } = file
@@ -112,6 +112,8 @@ function convert(file) {
     .join(' ').replace(/!\[[^\]]*\]\([^)]+\)/g, '').replace(/\s+/g, ' ').trim()
   const introShort = intro.split(/(?<=。)/).slice(0, 2).join('')
 
+  const fixImages = (md) => md.replace(/!\[([^\]]*)\]\((?!https?:\/\/)([^)]+)\)/g,
+    (_, alt, src) => `![${alt}](${rawBase}${src.split('/').map(encodeURIComponent).join('/')})`)
   const calcItems = listItems(find('计算')?.lines || [])
   const rawItems = listItems(find('必备原料')?.lines || [])
   const calcNote = (find('计算')?.lines || [])
@@ -129,11 +131,12 @@ function convert(file) {
   if (prepIdx > -1) {
     let end = stepLines.findIndex((l, i) => i > prepIdx && /^###\s+/.test(l))
     if (end === -1) end = stepLines.length
-    prepLines = stepLines.slice(prepIdx + 1, end)
-    stepLines = [...stepLines.slice(0, prepIdx), ...stepLines.slice(end)]
+    const rest = [...stepLines.slice(0, prepIdx), ...stepLines.slice(end)]
+    if (/^\d+\.\s/m.test(rest.join('\n'))) {
+      prepLines = stepLines.slice(prepIdx + 1, end)
+      stepLines = rest
+    }
   }
-  const fixImages = (md) => md.replace(/!\[([^\]]*)\]\((?!https?:\/\/)([^)]+)\)/g,
-    (_, alt, src) => `![${alt}](${rawBase}${src.split('/').map(encodeURIComponent).join('/')})`)
   const stepsMd = fixImages(stepLines.join('\n').trim())
   const tipsSec = find('附加内容')
   const tipsMd = tipsSec ? fixImages(tipsSec.lines.join('\n').trim()) : ''
@@ -152,7 +155,7 @@ function convert(file) {
     '## 食材',
     '',
     ...(calcNote ? [calcNote, ''] : []),
-    ...ingredients.map((i) => `- ${i}`),
+    ...ingredients.map((i) => `- ${fixImages(i)}`),
     ...(prepLines.some((l) => l.trim()) ? ['', '## 准备', '', fixImages(prepLines.join('\n').trim())] : []),
     '',
     '## 步骤',
