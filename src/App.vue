@@ -144,6 +144,8 @@ function openRecipe(r) {
 }
 
 // ---------- 详情 / 做菜模式 ----------
+const timer = ref(null) // { key, label, remain }
+let timerInt = null
 const cooking = ref(false)
 const checked = ref([])
 const ingChecked = ref({})
@@ -224,8 +226,6 @@ onMounted(() => document.addEventListener('visibilitychange', onVisibility))
 onUnmounted(() => { document.removeEventListener('visibilitychange', onVisibility); releaseWake(); stopTimer() })
 
 // 步骤计时器
-const timer = ref(null) // { key, label, remain }
-let timerInt = null
 function fmtTime(sec) {
   const m = Math.floor(sec / 60)
   const s = sec % 60
@@ -331,6 +331,20 @@ function copyShoppingList() {
 function copyShareLink() {
   copyText(location.href, '链接已复制，发给谁都行')
 }
+// 装到桌面（浏览器给出安装机会时才出现按钮）
+const installPrompt = ref(null)
+onMounted(() => {
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault()
+    installPrompt.value = e
+  })
+})
+async function installApp() {
+  if (!installPrompt.value) return
+  installPrompt.value.prompt()
+  await installPrompt.value.userChoice.catch(() => {})
+  installPrompt.value = null
+}
 function printPage() { window.print() }
 const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c] || 'ok'
 </script>
@@ -351,6 +365,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
       <a href="#/" :class="{ active: page.name !== 'taste' }">菜谱库</a>
       <a href="#/taste" :class="{ active: page.name === 'taste' }">口味档案</a>
       <a href="https://github.com/code-chenxi/chenxi-kitchen" target="_blank" rel="noreferrer">GitHub</a>
+      <button v-if="installPrompt" class="install-btn" @click="installApp">装到桌面</button>
       <button class="theme-btn" :aria-label="theme === 'dark' ? '切到浅色' : '切到深色'" @click="toggleTheme">
         <svg v-if="theme === 'dark'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.7 10.2 10.2 0 1 0 12.3 12.3.6.6 0 0 0-.7-.8Z"/></svg>
