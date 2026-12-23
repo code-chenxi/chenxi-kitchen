@@ -36,6 +36,7 @@
 
 - [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md)
 - [家常油爆虾](recipes/oil-blasted-shrimp.md)（待尝试）
+- [蒜香鸡翅](recipes/garlic-chicken-wings.md)（待尝试）
 
 ### 清淡好洗
 
@@ -46,7 +47,7 @@
 
 <!-- 想做还没做的，细节开 Issue 挂着 -->
 - [家常油爆虾](recipes/oil-blasted-shrimp.md)（本帮菜，参考图转录，料汁比例待实测）
-- 蒜香鸡翅（同上）
+- [蒜香鸡翅](recipes/garlic-chicken-wings.md)（参考 HowToCook 鸡翅类改编，尚未实测）
 
 ## 全部菜谱
 
@@ -54,6 +55,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md) | 鸡肉 · 煎 · 下饭菜 · 咸甜口 | 约 30 分钟 | 已实测 | 1 次 | 待打 | 2026-12-22 |
 | [家常油爆虾](recipes/oil-blasted-shrimp.md) | 虾 · 炸炒 · 本帮菜 · 咸甜口 | 约 20 分钟 | 待尝试 | 0 次 | — | — |
+| [蒜香鸡翅](recipes/garlic-chicken-wings.md) | 鸡翅 · 煎 · 下饭菜 · 蒜香 | 约 40 分钟 | 待尝试 | 0 次 | — | — |
 
 ## 怎么加一道菜
 
