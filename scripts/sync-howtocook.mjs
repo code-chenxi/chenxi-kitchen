@@ -222,6 +222,9 @@ for (const r of recipes) {
   writeFileSync(join(pubDir, 'details', `${r.slug}.json`), JSON.stringify({
     slug: r.slug, title: r.title, category: r.category, categoryLabel: r.categoryLabel,
     difficulty: r.difficulty, calories: r.calories, sourceUrl: r.sourceUrl, html,
+    steps: [...r.body.matchAll(/^\d+\.\s+(.+)$/gm)]
+      .map((m) => m[1].replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim())
+      .filter(Boolean),
   }))
   index.push({
     slug: r.slug, title: r.title, category: r.category, categoryLabel: r.categoryLabel,
