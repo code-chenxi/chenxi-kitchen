@@ -362,3 +362,88 @@ html[data-theme='dark'] .article strong { color: var(--accent-2); }
   .step-images img { width: calc(50% - 5px); height: 104px; }
   .article { font-size: 15px; }
 }
+
+/* ---------- 第 2 批：UI 打磨 ---------- */
+::selection { background: var(--accent-soft); color: var(--accent); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-2); }
+.brand-mark { color: var(--accent); }
+.theme-btn { display: grid; place-items: center; color: var(--accent); }
+.search-icon { color: var(--muted); flex: none; }
+
+.hero { display: grid; grid-template-columns: 1fr 340px; gap: 36px; align-items: center; }
+.hero.small { display: block; }
+.featured {
+  position: relative; border-radius: 22px; overflow: hidden; cursor: pointer;
+  box-shadow: var(--shadow); aspect-ratio: 4 / 3; border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.featured:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: var(--shadow-hover); }
+.featured img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.featured-info {
+  position: absolute; inset: auto 0 0 0; padding: 44px 20px 18px;
+  display: flex; flex-direction: column; gap: 3px; color: #fff8ef;
+  background: linear-gradient(transparent, rgba(43, 24, 14, 0.82));
+}
+.featured-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #ffc894; }
+.featured-info strong { font-size: 21px; }
+.featured-info span:last-child { font-size: 13px; opacity: 0.88; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.card { animation: fade-up 0.45s both; }
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+.read-progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.toc {
+  display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px;
+  scrollbar-width: none; position: sticky; top: 58px; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+.toc::-webkit-scrollbar { display: none; }
+.toc button {
+  flex: none; border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 13px;
+  transition: all 0.15s;
+}
+.toc button:hover { color: var(--accent); border-color: var(--accent-2); }
+.article h2 { scroll-margin-top: 124px; }
+.to-top {
+  position: fixed; right: 22px; bottom: 26px; z-index: 80;
+  width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--accent); font-size: 18px; font-weight: 700;
+  box-shadow: var(--shadow-hover); transition: transform 0.15s;
+}
+.to-top:hover { transform: translateY(-3px); }
+
+.taste-sub { font-size: 19px; margin: 36px 0 16px; }
+.cleanup-scale {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 22px 24px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.scale-row { display: grid; grid-template-columns: 52px 180px 1fr; gap: 16px; align-items: center; }
+.scale-name { font-weight: 700; font-size: 14px; }
+.scale-name.good { color: var(--good); }
+.scale-name.ok { color: var(--accent-2); }
+.scale-name.hard { color: var(--hard); }
+.scale-bar { height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.scale-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.scale-row p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 22px; }
+  .featured { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 640px) {
+  .scale-row { grid-template-columns: 46px 1fr; }
+  .scale-row p { grid-column: 1 / -1; }
+  .toc { top: 52px; }
+}

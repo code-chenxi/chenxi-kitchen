@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { recipes, allTags, renderBody, searchText } from './recipes.js'
+import { recipes, allTags, renderBody, searchText, tocOf } from './recipes.js'
 
 // ---------- 路由（hash） ----------
 const route = ref(location.hash || '#/')
@@ -118,13 +118,37 @@ function onKey(e) {
 onMounted(() => window.addEventListener('keydown', onKey))
 onUnmounted(() => window.removeEventListener('keydown', onKey))
 
+const featured = computed(
+  () => recipes.filter((r) => r.status === '已实测' && r.cover)
+    .sort((a, b) => (b.lastCooked || '').localeCompare(a.lastCooked || ''))[0],
+)
+const toc = computed(() => (current.value ? tocOf(current.value) : []))
+function jumpTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+const progress = ref(0)
+const showTop = ref(false)
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight
+  progress.value = max > 0 ? Math.min(1, scrollY / max) : 0
+  showTop.value = scrollY > 700
+}
+onMounted(() => { addEventListener('scroll', onScroll, { passive: true }); onScroll() })
+onUnmounted(() => removeEventListener('scroll', onScroll))
+
 const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c] || 'ok'
 </script>
 
 <template>
+  <div v-if="page.name === 'detail'" class="read-progress" :style="{ width: progress * 100 + '%' }"></div>
   <header class="topbar">
     <a class="brand" href="#/">
-      <span class="brand-mark">🍳</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 12h16a8 8 0 0 1-16 0Z" fill="currentColor" stroke="none" opacity=".9"/>
+          <path d="M8.5 8.5c0-1.6 1.4-1.9 1.4-3.5M13 8.5c0-1.6 1.4-1.9 1.4-3.5"/>
+        </svg>
+      </span>
       <span class="brand-text">晨曦的厨房<small>chenxi-kitchen</small></span>
     </a>
     <nav class="nav">
@@ -132,7 +156,8 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
       <a href="#/taste" :class="{ active: page.name === 'taste' }">口味档案</a>
       <a href="https://github.com/code-chenxi/chenxi-kitchen" target="_blank" rel="noreferrer">GitHub</a>
       <button class="theme-btn" :aria-label="theme === 'dark' ? '切到浅色' : '切到深色'" @click="toggleTheme">
-        {{ theme === 'dark' ? '☀️' : '🌙' }}
+        <svg v-if="theme === 'dark'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.7 10.2 10.2 0 1 0 12.3 12.3.6.6 0 0 0-.7-.8Z"/></svg>
       </button>
     </nav>
   </header>
@@ -141,6 +166,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
     <!-- 首页 -->
     <template v-if="page.name === 'home'">
       <section class="hero">
+        <div class="hero-main">
         <h1>只收自己在家<br />真正做过的菜</h1>
         <p>每篇带实拍图、调味修正记录和下次改进。配方不是抄来的标准答案，是我家厨房里验证过的版本。</p>
         <div class="stats">
@@ -148,11 +174,22 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <div class="stat"><strong>{{ toTryCount }}</strong><span>待尝试</span></div>
           <div class="stat"><strong>{{ recipes.length }}</strong><span>全部菜谱</span></div>
         </div>
+        </div>
+        <article v-if="featured" class="featured" tabindex="0" role="button"
+          :aria-label="`最近做过：${featured.title}`"
+          @click="openRecipe(featured)" @keydown.enter="openRecipe(featured)">
+          <img :src="featured.cover" :alt="featured.title" />
+          <div class="featured-info">
+            <span class="featured-label">最近做过 · {{ featured.lastCooked }}</span>
+            <strong>{{ featured.title }}</strong>
+            <span>{{ featured.time }} · 洗碗{{ featured.cleanup }}</span>
+          </div>
+        </article>
       </section>
 
       <section class="toolbar">
         <div class="search">
-          <span class="search-icon">⌕</span>
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
           <input v-model="query" type="search" placeholder="搜菜名、标签、食材…" aria-label="搜索菜谱" />
           <button v-if="query" class="clear" aria-label="清空搜索" @click="query = ''">✕</button>
         </div>
@@ -174,7 +211,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
 
       <section v-if="filtered.length" class="grid">
         <article
-          v-for="r in filtered" :key="r.slug"
+          v-for="(r, i) in filtered" :key="r.slug" :style="{ animationDelay: Math.min(i, 8) * 60 + 'ms' }"
           class="card" :class="{ placeholder: r.placeholder }"
           tabindex="0" role="button"
           :aria-label="r.placeholder ? `${r.title}，还没写配方` : `打开${r.title}`"
@@ -251,11 +288,15 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           </template>
         </div>
 
+        <nav v-if="toc.length > 2" class="toc" aria-label="本页目录">
+          <button v-for="t in toc" :key="t.id" @click="jumpTo(t.id)">{{ t.text }}</button>
+        </nav>
+
         <div class="article" @click="onArticleClick">
           <div v-html="bodyParts.before"></div>
 
           <template v-if="cooking">
-            <h2>步骤</h2>
+            <h2 id="sec-steps">步骤</h2>
             <ol class="step-list">
               <li
                 v-for="(s, i) in current.steps" :key="i"
@@ -320,9 +361,12 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <p>咸甜口的下饭菜，照烧这类</p>
         </div>
       </section>
-      <p class="taste-note">
-        每道菜都标了洗碗难度：好洗 / 一般 / 费劲。费劲的菜不是不能做，是偶尔想吃才做。
-      </p>
+      <h2 class="taste-sub">洗碗难度三档</h2>
+      <div class="cleanup-scale">
+        <div class="scale-row"><span class="scale-name good">好洗</span><div class="scale-bar"><i style="width:22%"></i></div><p>油少、锅好刷，日常菜的标准</p></div>
+        <div class="scale-row"><span class="scale-name ok">一般</span><div class="scale-bar"><i style="width:55%"></i></div><p>趁热冲一下就好，别放凉</p></div>
+        <div class="scale-row"><span class="scale-name hard">费劲</span><div class="scale-bar"><i style="width:92%"></i></div><p>偶尔想吃才做，做之前先想清楚</p></div>
+      </div>
     </template>
   </main>
 
@@ -331,6 +375,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
     <a href="https://github.com/code-chenxi/chenxi-kitchen" target="_blank" rel="noreferrer">仓库</a>
   </footer>
 
+  <button v-if="showTop" class="to-top" aria-label="回顶部" @click="scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
   <div v-if="toast" class="toast" role="status">{{ toast }}</div>
 
   <div v-if="lightbox" class="lightbox" @click="lightbox = null">
