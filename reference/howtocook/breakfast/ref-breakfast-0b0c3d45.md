@@ -1,0 +1,41 @@
+---
+title: 美式炒蛋
+slug: ref-breakfast-0b0c3d45
+tags: [早餐]
+difficulty: 简单
+calories: 258
+status: 参考
+source: HowToCook
+source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E7%BE%8E%E5%BC%8F%E7%82%92%E8%9B%8B.md
+---
+# 美式炒蛋
+
+这是一道松软鲜嫩的美式家常蛋料理，加入牛奶后蛋花细密、口感绵润，富含优质蛋白和钙质。做法简单，对新手友好，从准备到出锅大约只需 20 分钟。
+
+## 食材
+
+每份：
+
+- 鸡蛋 3 个
+- 全脂牛奶/奶油 10g
+- 黄油 5 克
+- 盐 1 克
+
+## 步骤
+
+1. 鸡蛋打入大碗中，加盐搅打至起泡，静置 15 分钟
+2. 黄油切小块入锅，倒入蛋液，开小火不断搅拌
+3. 黄油一融化，就快速翻动蛋液，将其打碎成细密状，在蛋液大体凝固前关火
+4. 加入牛奶搅拌 15 秒，至炒蛋湿润绵密，装盘
+
+## 火候要点
+
+- 想吃的更丰富可以在最后一步那里加上炒好的番茄丁，洋葱丁，培根丁，切好的芝士小丁，等等。(总之不会再出水的东东）
+- 使用平底锅（不粘锅）。
+- 考虑到很多人是一人食就炒一两个鸡蛋，口径比较小的锅或许更方便在锅中均匀搅拌。
+
+如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
+
+---
+
+> 参考菜谱，来源 [HowToCook](https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E7%BE%8E%E5%BC%8F%E7%82%92%E8%9B%8B.md)（Unlicense），尚未在家实测，用量以原文为准。
