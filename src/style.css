@@ -634,3 +634,39 @@ html[data-theme='dark'] .timer-btn:hover, html[data-theme='dark'] .timer-btn.run
 @media (max-width: 720px) {
   .brand-text { display: none; }
 }
+
+/* ---------- 云浏览器复查修复 ---------- */
+:root { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; }
+input[type='checkbox'] { accent-color: var(--accent); }
+.article { text-align: left; letter-spacing: 0; word-break: normal; }
+.search-kbd {
+  flex: none; font-family: inherit; font-size: 12px; color: var(--muted);
+  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px;
+  padding: 1px 7px; background: var(--surface-2);
+}
+.sort-caret { vertical-align: -2px; }
+.chip.zero { opacity: 0.55; }
+@keyframes fade-up-soft { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.card { animation: fade-up-soft 0.25s both; height: 100%; }
+.grid { align-items: stretch; }
+.card-body { flex: 1; }
+.card-body .meta-row:last-child { margin-top: auto; }
+.detail { max-width: 840px; }
+.info-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.info-bar > div { min-width: 0; }
+.article table { table-layout: auto; }
+.article th:first-child, .article td:first-child { width: 18%; white-space: nowrap; }
+.timer-note { font-size: 11px; opacity: 0.75; margin-left: 4px; }
+[data-theme='dark'] .timer-btn { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--border); }
+.skeleton-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px; display: flex; flex-direction: column; gap: 12px;
+}
+.skeleton-cover { aspect-ratio: 16 / 10; border-radius: 10px; background: var(--surface-2); }
+.skeleton-line { height: 14px; border-radius: 6px; background: var(--surface-2); }
+.skeleton-line.w60 { width: 60%; }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-cover, .skeleton-line { animation: skeleton-pulse 1.2s ease-in-out infinite alternate; }
+  @keyframes skeleton-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+}

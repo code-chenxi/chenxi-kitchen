@@ -526,7 +526,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
       </span>
       <span class="brand-text">晨曦的厨房<small>chenxi-kitchen</small></span>
     </a>
-    <nav class="nav">
+    <nav class="nav" @click="$event.target.closest('a')?.blur()">
       <a href="#/" :class="{ active: page.name === 'home' || page.name === 'detail' }">菜谱库</a>
       <a href="#/reference" :class="{ active: page.name.startsWith('ref') }">参考菜谱库</a>
       <a href="#/tips" :class="{ active: page.name === 'tips' }">厨房技巧</a>
@@ -557,13 +557,13 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         <div class="toolbar-main">
           <div class="search">
             <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input v-model="query" type="search" class="search-input" placeholder="搜菜名、标签、食材…（按 / 搜索）" aria-label="搜索菜谱" />
-            <button v-if="query" class="clear" aria-label="清空搜索" @click="query = ''">✕</button>
+            <input v-model="query" type="search" class="search-input" placeholder="搜菜名、标签、食材…" aria-label="搜索菜谱" />
+            <kbd v-if="!query" class="search-kbd" title="按 / 快速搜索">/</kbd><button v-if="query" class="clear" aria-label="清空搜索" @click="query = ''">✕</button>
           </div>
           <button class="btn draw-btn" @click="drawDish">🎲 今天吃什么</button>
           <div class="sort-wrap">
             <button class="sort-btn" aria-haspopup="listbox" :aria-expanded="sortOpen" @click="sortOpen = !sortOpen">
-              {{ sortLabel }} <span class="sort-caret">▾</span>
+              {{ sortLabel }} <svg class="sort-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul v-if="sortOpen" class="sort-menu" role="listbox" aria-label="排序方式">
               <li v-for="o in sortOptions" :key="o.value">
@@ -578,15 +578,15 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         <div class="chips scroll-x" role="group" aria-label="筛选">
           <button
             v-for="p in presets" :key="p"
-            class="chip" :class="{ active: preset === p }" :aria-pressed="preset === p"
-            @click="preset = p"
+            class="chip" :class="{ active: preset === p && !activeTag, zero: presetCount(p) === 0 }" :aria-pressed="preset === p && !activeTag"
+            @click="preset = p; activeTag = ''"
           >{{ p }}<span class="chip-count">{{ presetCount(p) }}</span></button>
         </div>
         <div class="chips tags scroll-x" role="group" aria-label="标签筛选">
           <button
             v-for="t in allTags" :key="t"
             class="chip small" :class="{ active: activeTag === t }" :aria-pressed="activeTag === t"
-            @click="activeTag = activeTag === t ? '' : t"
+            @click="activeTag = activeTag === t ? '' : t; preset = '全部'"
           ># {{ t }} · {{ tagCount(t) }}</button>
         </div>
         <div v-if="draw" class="draw-card" :class="{ drawing }">
@@ -738,7 +738,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
                         class="timer-btn running" @click="stopTimer"
                       >⏳ {{ fmtTime(timer.remain) }} · 点我取消</button>
                       <button v-else class="timer-btn" @click="startTimer(i + '-' + ti, t)">
-                        ⏱ 计时 {{ t.label }}
+                        ⏱ 计时 {{ t.label }}<span v-if="t.label.includes('–')" class="timer-note">取上限</span>
                       </button>
                     </template>
                   </div>
@@ -797,8 +797,8 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         <div class="toolbar-main">
           <div class="search">
             <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input v-model="refQuery" type="search" class="search-input" placeholder="搜菜名、食材…（按 / 搜索）" aria-label="搜索参考菜谱" />
-            <button v-if="refQuery" class="clear" aria-label="清空搜索" @click="refQuery = ''">✕</button>
+            <input v-model="refQuery" type="search" class="search-input" placeholder="搜菜名、食材…" aria-label="搜索参考菜谱" />
+            <kbd v-if="!refQuery" class="search-kbd" title="按 / 快速搜索">/</kbd><button v-if="refQuery" class="clear" aria-label="清空搜索" @click="refQuery = ''">✕</button>
           </div>
           <div class="chips ref-sort" role="group" aria-label="参考排序">
             <button
@@ -822,7 +822,9 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         </div>
       </section>
 
-      <p v-if="refLoading" class="ref-state">加载参考菜谱库…</p>
+      <div v-if="refLoading" class="grid ref-grid" aria-label="加载参考菜谱库">
+          <div v-for="i in 6" :key="i" class="skeleton-card"><div class="skeleton-cover"></div><div class="skeleton-line w60"></div><div class="skeleton-line"></div></div>
+        </div>
       <p v-else-if="refError" class="ref-state">{{ refError }}</p>
       <template v-else-if="refIndex">
         <p class="result-count">显示 {{ refFiltered.length }} 道 · 第 {{ refPage }} / {{ refPageCount }} 页</p>
