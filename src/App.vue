@@ -17,11 +17,13 @@ const page = computed(() => {
   if (h.startsWith('/recipe/')) return { name: 'detail', slug: decodeURIComponent(h.slice(8)) }
   if (h === '/taste') return { name: 'taste' }
   if (h === '/tips') return { name: 'tips' }
+  if (h === '/reference') return { name: 'reference' }
+  if (h.startsWith('/reference/')) return { name: 'ref-detail', slug: decodeURIComponent(h.slice(11)) }
   return { name: 'home' }
 })
 const current = computed(() => recipes.find((r) => r.slug === page.value.slug && !r.placeholder))
 watch([page, current], () => {
-  const titles = { home: '晨曦的厨房 · chenxi-kitchen', taste: '口味档案 · 晨曦的厨房', tips: '厨房技巧 · 晨曦的厨房' }
+  const titles = { reference: '参考菜谱库 · 晨曦的厨房', 'ref-detail': '参考菜谱 · 晨曦的厨房', home: '晨曦的厨房 · chenxi-kitchen', taste: '口味档案 · 晨曦的厨房', tips: '厨房技巧 · 晨曦的厨房' }
   document.title = page.value.name === 'detail'
     ? `${current.value?.title || '菜谱'} · 晨曦的厨房`
     : titles[page.value.name]
@@ -282,6 +284,72 @@ function stopTimer() {
   timer.value = null
 }
 
+// ---------- 参考菜谱库（HowToCook，懒加载，与我的菜谱隔离） ----------
+const refIndex = ref(null)
+const refLoading = ref(false)
+const refError = ref('')
+const refQuery = ref('')
+const refCategory = ref('全部')
+const refAvoid = ref(false)
+const refPage = ref(1)
+const REF_PAGE_SIZE = 24
+const BANNED = ['冬瓜', '菠菜', '青菜', '油麦菜', '生菜', '空心菜', '韭菜', '芹菜', '茼蒿', '苋菜', '芥蓝', '菜心', '娃娃菜', '小白菜', '大白菜', '上海青', '绿叶菜']
+const refCategories = computed(() => {
+  if (!refIndex.value) return []
+  const counts = {}
+  for (const r of refIndex.value.recipes) counts[r.categoryLabel] = (counts[r.categoryLabel] || 0) + 1
+  return [['全部', refIndex.value.recipes.length], ...Object.entries(counts)]
+})
+const refFiltered = computed(() => {
+  if (!refIndex.value) return []
+  const q = refQuery.value.trim().toLowerCase()
+  return refIndex.value.recipes.filter((r) =>
+    (refCategory.value === '全部' || r.categoryLabel === refCategory.value) &&
+    (!q || r.search.includes(q)) &&
+    (!refAvoid.value || !BANNED.some((b) => r.search.includes(b))),
+  )
+})
+const refPageCount = computed(() => Math.max(1, Math.ceil(refFiltered.value.length / REF_PAGE_SIZE)))
+const refPaged = computed(() =>
+  refFiltered.value.slice((refPage.value - 1) * REF_PAGE_SIZE, refPage.value * REF_PAGE_SIZE),
+)
+watch([refQuery, refCategory, refAvoid], () => (refPage.value = 1))
+async function loadRefIndex() {
+  if (refIndex.value || refLoading.value) return
+  refLoading.value = true
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}reference/index.json`)
+    if (!res.ok) throw new Error(res.status)
+    refIndex.value = await res.json()
+  } catch { refError.value = '参考菜谱库加载失败，检查网络后刷新' }
+  refLoading.value = false
+}
+const refDetail = ref(null)
+const refDetailLoading = ref(false)
+async function loadRefDetail(slug) {
+  refDetail.value = null
+  refDetailLoading.value = true
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}reference/details/${slug}.json`)
+    if (!res.ok) throw new Error(res.status)
+    refDetail.value = await res.json()
+    document.title = `${refDetail.value.title}（参考） · 晨曦的厨房`
+  } catch { refError.value = '这道参考菜加载失败' }
+  refDetailLoading.value = false
+}
+watch(page, (p) => {
+  if (p.name === 'reference') loadRefIndex()
+  if (p.name === 'ref-detail') loadRefDetail(p.slug)
+}, { immediate: true })
+function openRef(r) { location.hash = `#/reference/${r.slug}` }
+function issueUrl(r) {
+  const title = encodeURIComponent(`[待尝试] ${r.title}`)
+  const body = encodeURIComponent(
+    `想做这道参考菜：${r.title}\n\n来源：HowToCook ${r.sourceUrl || ''}\n\n做完后按模板建档 recipes/，更新状态、次数和评分。`,
+  )
+  return `https://github.com/code-chenxi/chenxi-kitchen/issues/new?title=${title}&body=${body}&labels=to-try`
+}
+
 // ---------- 灯箱 ----------
 const lightbox = ref(null)
 function onArticleClick(e) {
@@ -374,6 +442,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
     </a>
     <nav class="nav">
       <a href="#/" :class="{ active: page.name === 'home' || page.name === 'detail' }">菜谱库</a>
+      <a href="#/reference" :class="{ active: page.name.startsWith('ref') }">参考菜谱库</a>
       <a href="#/tips" :class="{ active: page.name === 'tips' }">厨房技巧</a>
       <a href="#/taste" :class="{ active: page.name === 'taste' }">口味档案</a>
       <a href="https://github.com/code-chenxi/chenxi-kitchen" target="_blank" rel="noreferrer">GitHub</a>
@@ -642,6 +711,105 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
       <p>这道菜还没入仓，或者链接写错了。</p>
       <a class="btn" href="#/">回菜谱库</a>
     </section>
+
+
+    <!-- 参考菜谱库 -->
+    <template v-else-if="page.name === 'reference'">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>参考菜谱库</h1>
+          <p>来自 HowToCook 程序员做饭指南（Unlicense），已转成我们仓库的风格。没实测过，想做哪道就加入待尝试。</p>
+        </div>
+        <p v-if="refIndex" class="hero-stats">共 <strong>{{ refIndex.count }}</strong> 道 · 同步于 {{ refIndex.syncedAt }}</p>
+      </section>
+
+      <section class="toolbar">
+        <div class="toolbar-main">
+          <div class="search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input v-model="refQuery" type="search" placeholder="搜菜名、食材…" aria-label="搜索参考菜谱" />
+            <button v-if="refQuery" class="clear" aria-label="清空搜索" @click="refQuery = ''">✕</button>
+          </div>
+          <label class="avoid-toggle">
+            <input type="checkbox" v-model="refAvoid" />
+            <span>避开我的忌口</span>
+          </label>
+        </div>
+        <div class="chips scroll-x" role="group" aria-label="分类筛选">
+          <button
+            v-for="[cat, n] in refCategories" :key="cat"
+            class="chip" :class="{ active: refCategory === cat }" :aria-pressed="refCategory === cat"
+            @click="refCategory = cat"
+          >{{ cat }}<span class="chip-count">{{ n }}</span></button>
+        </div>
+      </section>
+
+      <p v-if="refLoading" class="ref-state">加载参考菜谱库…</p>
+      <p v-else-if="refError" class="ref-state">{{ refError }}</p>
+      <template v-else-if="refIndex">
+        <p class="result-count">显示 {{ refFiltered.length }} 道 · 第 {{ refPage }} / {{ refPageCount }} 页</p>
+        <section v-if="refPaged.length" class="grid ref-grid">
+          <article
+            v-for="r in refPaged" :key="r.slug" class="card ref-card"
+            @click="openRef(r)"
+          >
+            <div class="card-body">
+              <div class="ref-card-top">
+                <span class="badge ref-badge">参考</span>
+                <span class="ref-cat">{{ r.categoryLabel }}</span>
+              </div>
+              <h2><a :href="`#/reference/${r.slug}`" @click.stop>{{ r.title }}</a></h2>
+              <p class="excerpt">{{ r.excerpt }}</p>
+              <div class="meta-row">
+                <span v-if="r.difficulty">难度 {{ r.difficulty }}</span>
+                <span v-if="r.calories">{{ r.calories }} 大卡</span>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section v-else class="empty">
+          <div class="empty-icon">🍽️</div>
+          <p>没找到符合的参考菜，换个关键词或关掉忌口开关试试。</p>
+        </section>
+        <nav v-if="refPageCount > 1" class="pager" aria-label="分页">
+          <button class="btn ghost" :disabled="refPage <= 1" @click="refPage--">← 上一页</button>
+          <span>{{ refPage }} / {{ refPageCount }}</span>
+          <button class="btn ghost" :disabled="refPage >= refPageCount" @click="refPage++">下一页 →</button>
+        </nav>
+      </template>
+    </template>
+
+    <!-- 参考菜详情 -->
+    <template v-else-if="page.name === 'ref-detail'">
+      <div class="detail"><a class="back" href="#/reference">← 参考菜谱库</a></div>
+      <p v-if="refDetailLoading" class="ref-state">加载中…</p>
+      <article v-else-if="refDetail" class="detail">
+        <div class="ref-banner">
+          <span class="badge ref-badge static">参考</span>
+          <span>参考菜谱 · 来源
+            <a class="inline-link" :href="refDetail.sourceUrl" target="_blank" rel="noreferrer">HowToCook 原文 ↗</a>
+            · 未实测
+          </span>
+        </div>
+        <h1>{{ refDetail.title }}</h1>
+        <div class="info-bar">
+          <div><span>分类</span><strong>{{ refDetail.categoryLabel }}</strong></div>
+          <div v-if="refDetail.difficulty"><span>难度</span><strong>{{ refDetail.difficulty }}</strong></div>
+          <div v-if="refDetail.calories"><span>卡路里</span><strong>{{ refDetail.calories }} 大卡</strong></div>
+          <div><span>状态</span><strong>参考</strong></div>
+        </div>
+        <div class="cooking-bar">
+          <a class="btn primary" :href="issueUrl(refDetail)" target="_blank" rel="noreferrer">＋ 加入我的待尝试</a>
+          <span class="ref-note">会跳到 GitHub 预填一个 Issue，确认后创建</span>
+        </div>
+        <div class="article" @click="onArticleClick" v-html="refDetail.html"></div>
+      </article>
+      <section v-else class="empty">
+        <div class="empty-icon">🤔</div>
+        <p>{{ refError || '这道参考菜不存在。' }}</p>
+        <a class="btn" href="#/reference">回参考菜谱库</a>
+      </section>
+    </template>
 
     <!-- 厨房技巧 -->
     <template v-else-if="page.name === 'tips'">

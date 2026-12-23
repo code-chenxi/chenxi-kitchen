@@ -1,0 +1,49 @@
+---
+title: 蛏抱蛋
+slug: ref-aquatic-d7b25c67
+tags: [水产]
+difficulty: 中等
+calories: 1229
+status: 参考
+source: HowToCook
+source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/%E8%9B%8F%E6%8A%B1%E8%9B%8B.md
+---
+# 蛏抱蛋
+
+蛏抱蛋是福建福州一带的传统家常菜，蛏肉裹着蛋液煎得外酥里嫩，带着洋葱和生抽的咸鲜香气。蛏子富含优质蛋白和锌、铁等微量元素，与鸡蛋搭配营养均衡。
+
+## 食材
+
+每份：
+
+- 蛏子 200 g
+- 鸡蛋 2 个
+- 食用油 100 ml
+- 洋葱 0.25 个
+- 淀粉 20 g
+- 生抽 5 ml
+- 鸡精 5 ml
+- 料酒 5 ml
+
+## 步骤
+
+1. 烧开水，将蛏子放入水中，水煮 2 分钟后，捞上来去壳，放入大碗
+2. 往大碗中加入洋葱、生抽、料酒、鸡精、生粉后，充分搅拌
+3. 往大碗中打入 2 个 鸡蛋，继续搅拌
+4. 起锅烧油，倒入碗中蛏子，煎炸至单面金黄后，翻面继续煎炸
+
+![蛏抱蛋-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./1.jpeg)
+![蛏抱蛋-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./2.jpeg)
+![蛏抱蛋-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./3.jpeg)
+
+## 火候要点
+
+* 更多情况下，福州当地会选用马蹄（解腻）和马铃薯（洗油），因为疫情期间买不到，所以选用了凤梨
+* 闽菜以甜为主，如果吃不惯的可以放弃白糖
+* 可以通过勺子敲打瘦肉块，听到声响来判断是否炸透瘦肉
+
+如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
+
+---
+
+> 参考菜谱，来源 [HowToCook](https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/%E8%9B%8F%E6%8A%B1%E8%9B%8B.md)（Unlicense），尚未在家实测，用量以原文为准。

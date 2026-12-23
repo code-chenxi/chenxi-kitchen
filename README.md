@@ -6,6 +6,10 @@
 
 **🍳 厨房工作台：https://code-chenxi.github.io/chenxi-kitchen/** —— 菜谱库搜索/筛选、配方详情、做菜模式（步骤逐条勾选）、口味档案。页面由 `recipes/*.md` 自动生成，加一道菜不用改页面代码。
 
+## 参考菜谱库
+
+工作台里另有一个[参考菜谱库](https://code-chenxi.github.io/chenxi-kitchen/#/reference)：[HowToCook 程序员做饭指南](https://github.com/Anduin2017/HowToCook)（Unlicense）的 374 道菜转成我们仓库风格单独存放，见 [`reference/`](reference/README.md)。那里的菜我没实测过，和上面自己的菜谱严格分开；想做哪道先开待尝试 Issue，做完再建档进 `recipes/`。致谢 HowToCook 的贡献者们。
+
 ## 口味档案
 
 写新配方、推荐菜之前先对一遍：

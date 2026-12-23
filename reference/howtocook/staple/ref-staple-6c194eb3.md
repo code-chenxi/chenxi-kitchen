@@ -1,0 +1,50 @@
+---
+title: 热干面
+slug: ref-staple-6c194eb3
+tags: [主食]
+difficulty: 中等
+calories: 1341
+status: 参考
+source: HowToCook
+source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E7%83%AD%E5%B9%B2%E9%9D%A2.md
+---
+# 热干面
+
+热干面是武汉最具代表性的小吃之一，属于鄂菜系。碱水面条筋道爽滑，裹满浓稠的芝麻酱，搭配酸豆角、萝卜干和肉末，咸香微辣，滋味醇厚。
+
+## 食材
+
+每份：
+
+- 热干面特有的碱水面 (250g)
+- 小葱 (10g)
+- 酸豆角 (20g)
+- 肉末 (30g)
+- 蒜水 (30ml)
+- 肉汤汁 (30ml)
+- 萝卜干 (50g)
+- 芝麻酱 (40ml)
+- 辣椒油 (0-10ml)
+- 胡椒粉(0-10g)
+- 酱油(5ml)
+- 食盐(3g)
+- 鸡精(0-3g)
+
+## 步骤
+
+1. 水煮沸，并加入碱水面，焯烫 25 秒钟捞起
+2. 撒上食盐、鸡精和胡椒粉
+3. 芝麻酱用 90ml 水稀释，搅匀，然后加入
+4. 加入 5ml 酱油，加入 30ml 肉汤汁和蒜水
+5. 加入萝卜干，肉末，酸豆角，葱花
+6. 拌均匀后开吃
+
+## 火候要点
+
+* 辣椒油看个人口味添加
+
+如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
+
+---
+
+> 参考菜谱，来源 [HowToCook](https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E7%83%AD%E5%B9%B2%E9%9D%A2.md)（Unlicense），尚未在家实测，用量以原文为准。
