@@ -386,6 +386,12 @@ async function loadRefIndex() {
   } catch { refError.value = '参考菜谱库加载失败，检查网络后刷新' }
   refLoading.value = false
 }
+const refCooking = ref(false)
+const refChecked = ref([])
+function toggleRefStep(i) {
+  refChecked.value[i] = !refChecked.value[i]
+  try { localStorage.setItem(`chenxi-kitchen-ref-cooking-${refDetail.value.slug}`, JSON.stringify(refChecked.value)) } catch {}
+}
 const refDetail = ref(null)
 const refDetailLoading = ref(false)
 async function loadRefDetail(slug) {
@@ -395,6 +401,8 @@ async function loadRefDetail(slug) {
     const res = await fetch(`${import.meta.env.BASE_URL}reference/details/${slug}.json`)
     if (!res.ok) throw new Error(res.status)
     refDetail.value = await res.json()
+    refCooking.value = false
+    try { refChecked.value = JSON.parse(localStorage.getItem(`chenxi-kitchen-ref-cooking-${slug}`) || '[]') } catch { refChecked.value = [] }
     document.title = `${refDetail.value.title}（参考） · 晨曦的厨房`
   } catch { refError.value = '这道参考菜加载失败' }
   refDetailLoading.value = false
@@ -880,6 +888,30 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <a class="btn primary" :href="issueUrl(refDetail)" target="_blank" rel="noreferrer">＋ 加入我的待尝试</a>
           <span class="ref-note">会跳到 GitHub 预填一个 Issue，确认后创建</span>
         </div>
+        <div class="cooking-bar">
+          <button class="btn" :class="{ primary: refCooking }" @click="refCooking = !refCooking">
+            {{ refCooking ? '退出做菜模式' : '👩‍🍳 做菜模式' }}
+          </button>
+          <template v-if="refCooking && refDetail.steps?.length">
+            <div class="progress">
+              <div class="progress-fill" :style="{ width: (refChecked.filter(Boolean).length / refDetail.steps.length) * 100 + '%' }"></div>
+            </div>
+            <span class="progress-text">{{ refChecked.filter(Boolean).length }} / {{ refDetail.steps.length }}</span>
+          </template>
+        </div>
+        <section v-if="refCooking && refDetail.steps?.length" class="article cooking">
+          <h2>步骤清单</h2>
+          <ol class="step-list">
+            <li v-for="(st, i) in refDetail.steps" :key="i" class="step" :class="{ done: refChecked[i] }">
+              <label>
+                <input type="checkbox" :checked="!!refChecked[i]" @change="toggleRefStep(i)" />
+                <span class="step-num">{{ i + 1 }}</span>
+                <span class="step-text">{{ st }}</span>
+              </label>
+            </li>
+          </ol>
+          <p v-if="refChecked.filter(Boolean).length === refDetail.steps.length" class="all-done">🎉 全部做完，开饭！记得回仓库建档实测。</p>
+        </section>
         <div class="article" @click="onArticleClick" v-html="refDetail.html"></div>
         <section v-if="refRelated.length" class="related">
           <h2>同分类参考</h2>
