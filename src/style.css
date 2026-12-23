@@ -181,10 +181,11 @@ html[data-theme='dark'] .btn.primary:hover { color: #06231f; }
 .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
 html[data-theme='dark'] .chip.active { color: #06231f; }
 .chip-count {
-  margin-left: 6px; font-size: 11px; font-weight: 700; opacity: 0.8;
+  margin-left: 6px; font-size: 11px; font-weight: 700;
+  color: var(--accent-strong);
   background: var(--surface-2); padding: 1px 7px; border-radius: 999px;
 }
-.chip.active .chip-count { background: rgba(255, 255, 255, 0.25); }
+.chip.active .chip-count { background: rgba(0, 0, 0, 0.55); color: #fff; }
 .chip.small { padding: 4px 11px; font-size: 12.5px; }
 .chips.tags .chip.active { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent); }
 
@@ -619,3 +620,5 @@ html[data-theme='dark'] .timer-btn:hover, html[data-theme='dark'] .timer-btn.run
   min-height: 120px; width: 100%; border: 1px dashed var(--border);
   border-radius: var(--radius); color: var(--muted); background: var(--surface-2); font-size: 13px;
 }
+
+[data-theme='dark'] .scale-name.ok { color: #a8b8cc; }
