@@ -38,3 +38,12 @@
 - 调味改动记进该篇的「调味修正记录」并带日期，正文同步成最新版
 - 食材用量写勺数也写克数（能称就称），下次照着做不用猜
 - 新配方先对 README 的口味档案：不吃冬瓜、绿叶菜，避开红油重难洗碗的
+
+## 厨房工作台（GitHub Pages）
+
+站点 https://code-chenxi.github.io/chenxi-kitchen/ ，源码在仓库根目录（`index.html` + `src/`，Vite + Vue 3 + marked）。
+
+- **加菜不用改页面**：构建时自动扫描 `recipes/*.md` 解析文档头（frontmatter），`assets/<slug>/` 的实拍图自动打包。按上面流程加完配方合并到 `main`，GitHub Actions（`.github/workflows/deploy.yml`）自动构建部署，页面自己更新。
+- 文档头字段就是页面数据：`tags` 进筛选、`time` 判快手（≤30 分钟）、`cleanup: 好洗` 进清淡好洗、`status` 分已实测/待尝试，填准页面才准。
+- 蒜香鸡翅目前是页面里的占位卡片（`src/recipes.js` 的 `PLACEHOLDERS`）；等它的配方文件入仓，占位自动消失，不用删代码。
+- 本地预览：`npm install && npm run dev`；构建验证：`npm run build`。`node_modules/`、`dist/` 不入仓。
