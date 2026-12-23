@@ -1,6 +1,8 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { tips } from './tips.js'
+import RecipeCard from './components/RecipeCard.vue'
+import TipsPage from './components/TipsPage.vue'
+import TastePage from './components/TastePage.vue'
 import { recipes, allTags, renderSegments, searchText, tocOf, scaleIngredient, baseServings } from './recipes.js'
 
 // ---------- 路由（hash） ----------
@@ -597,46 +599,11 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           · <button class="link-btn" @click="resetFilters">清掉筛选</button></template>
       </p>
       <section v-if="sorted.length" class="grid">
-        <article
-          v-for="(r, i) in sorted" :key="r.slug" :style="{ animationDelay: Math.min(i, 8) * 60 + 'ms' }"
-          class="card" :class="{ placeholder: r.placeholder }"
-          @click="openRecipe(r)"
-        >
-          <div class="cover">
-            <img v-if="r.cover" :src="r.cover" :alt="r.title" loading="lazy" decoding="async" />
-            <div v-else class="cover-fallback">
-              <span class="ph-icon">🍽</span>
-              <strong>{{ r.title }}</strong>
-              <small>{{ r.status }} · 还没实拍图</small>
-            </div>
-            <span class="badge" :class="r.status === '已实测' ? 'tested' : 'totry'">{{ r.status }}</span>
-            <button
-              v-if="!r.placeholder" class="fav-btn" :class="{ on: isFav(r) }"
-              :aria-label="isFav(r) ? `取消收藏${r.title}` : `收藏${r.title}`"
-              @click="toggleFav(r, $event)"
-            >{{ isFav(r) ? '★' : '☆' }}</button>
-          </div>
-          <div class="card-body">
-            <h2>
-              <a v-if="!r.placeholder" :href="`#/recipe/${r.slug}`" @click.stop v-html="highlight(r.title)"></a>
-              <button v-else class="title-btn" @click.stop="openRecipe(r)" v-html="highlight(r.title)"></button>
-            </h2>
-            <p class="excerpt" v-html="highlight(r.excerpt)"></p>
-            <div class="tag-row">
-              <span v-for="t in r.tags" :key="t" class="tag" v-html="highlight(t)"></span>
-            </div>
-            <div class="meta-row">
-              <span v-if="r.time">⏱ {{ r.time }}</span>
-              <span v-if="r.difficulty">难度 {{ r.difficulty }}</span>
-              <span v-if="r.cleanup" class="cleanup" :class="cleanupClass(r.cleanup)">洗碗 {{ r.cleanup }}</span>
-            </div>
-            <div v-if="r.timesCooked || r.rating || r.lastCooked" class="meta-row dim">
-              <span v-if="r.timesCooked">做过 {{ r.timesCooked }} 次</span>
-              <span v-if="r.rating">评分 {{ r.rating }} / 5</span>
-              <span v-if="r.lastCooked">最近 {{ r.lastCooked }}</span>
-            </div>
-          </div>
-        </article>
+        <RecipeCard
+          v-for="(r, i) in sorted" :key="r.slug" :recipe="r" :index="i"
+          :fav="isFav(r)" :query="query"
+          @open="openRecipe" @toggle-fav="toggleFav"
+        />
       </section>
 
       <section v-else class="empty">
@@ -916,70 +883,9 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
       </section>
     </template>
 
-    <!-- 厨房技巧 -->
-    <template v-else-if="page.name === 'tips'">
-      <section class="hero small">
-        <h1>厨房技巧</h1>
-        <p>参考 <a class="inline-link" href="https://github.com/Anduin2017/HowToCook" target="_blank" rel="noreferrer">HowToCook 程序员做饭指南</a> 改写浓缩，挑我家厨房用得上的。</p>
-      </section>
-      <section class="tips-grid">
-        <article v-for="t in tips" :key="t.title" class="tip-card">
-          <div class="tip-head"><span class="tip-icon">{{ t.icon }}</span><h2>{{ t.title }}</h2></div>
-          <p class="tip-intro">{{ t.intro }}</p>
-          <ul>
-            <li v-for="pt in t.points" :key="pt">{{ pt }}</li>
-          </ul>
-          <a class="tip-source" :href="t.source.url" target="_blank" rel="noreferrer">
-            来源：{{ t.source.name }} ↗
-          </a>
-        </article>
-      </section>
-    </template>
+    <TipsPage v-else-if="page.name === 'tips'" />
 
-    <!-- 口味档案 -->
-    <template v-else>
-      <section class="hero small">
-        <h1>口味档案</h1>
-        <p>写新配方、推荐菜之前先对一遍。洗碗也是成本。</p>
-      </section>
-      <section class="taste-grid">
-        <div class="taste-card no">
-          <div class="taste-icon">🚫</div>
-          <h2>不吃</h2>
-          <p>冬瓜、绿叶菜</p>
-        </div>
-        <div class="taste-card avoid">
-          <div class="taste-icon">🧽</div>
-          <h2>避开</h2>
-          <p>红油重、难洗碗的</p>
-        </div>
-        <div class="taste-card ok">
-          <div class="taste-icon">🧅</div>
-          <h2>可以</h2>
-          <p>紫洋葱，吸汁比肉还下饭</p>
-        </div>
-        <div class="taste-card home">
-          <div class="taste-icon">🍚</div>
-          <h2>主场</h2>
-          <p>咸甜口的下饭菜，照烧这类</p>
-        </div>
-      </section>
-      <h2 class="taste-sub">本机做菜记录</h2>
-      <div v-if="cookLog.length" class="cook-log">
-        <p v-for="(e, i) in cookLog.slice(0, 10)" :key="i">
-          <span>{{ e.date }}</span>
-          <a :href="`#/recipe/${e.slug}`">{{ e.title }}</a>
-        </p>
-        <p class="dim">只存在这台设备的浏览器里；仓库里的实测次数才是准数，做完记得回仓库更新。</p>
-      </div>
-      <p v-else class="dim">还没有本地记录。做菜模式全部勾完后可以记一次。</p>
-      <h2 class="taste-sub">洗碗难度三档</h2>
-      <div class="cleanup-scale">
-        <div class="scale-row"><span class="scale-name good">好洗</span><div class="scale-bar"><i style="width:22%"></i></div><p>油少、锅好刷，日常菜的标准</p></div>
-        <div class="scale-row"><span class="scale-name ok">一般</span><div class="scale-bar"><i style="width:55%"></i></div><p>趁热冲一下就好，别放凉</p></div>
-        <div class="scale-row"><span class="scale-name hard">费劲</span><div class="scale-bar"><i style="width:92%"></i></div><p>偶尔想吃才做，做之前先想清楚</p></div>
-      </div>
-    </template>
+    <TastePage v-else :cook-log="cookLog" />
   </main>
 
   <footer class="footer">
