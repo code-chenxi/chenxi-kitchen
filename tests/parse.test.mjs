@@ -81,3 +81,16 @@ test('参考库质量守卫: 食材有列表、步骤有编号、无相对图片
   }
   assert.deepEqual(bad, [])
 })
+
+test('配方校验: 真实仓库全过，写错被拦', async () => {
+  const { validateRecipe } = await import('../scripts/validate-recipes.mjs')
+  const { readdirSync, readFileSync: read, existsSync } = await import('node:fs')
+  const dir = new URL('../recipes/', import.meta.url)
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.md'))) {
+    const raw = read(new URL(f, dir), 'utf8')
+    assert.deepEqual(validateRecipe(f, raw, (c) => existsSync(new URL(c, dir))), [], f)
+  }
+  const bad = '---\ntitle: x\nslug: wrong\ntags: [a]\ntime: 1\nservings: 2\ndifficulty: 简单\ncleanup: 好洗\nstatus: 已实测\ntimes_cooked: 0\nrating: 9\n---\n# x\n'
+  const errors = validateRecipe('right.md', bad)
+  assert.ok(errors.length >= 4, errors.join(';'))
+})
