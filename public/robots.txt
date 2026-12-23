@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /chenxi-kitchen/
+
+Sitemap: https://code-chenxi.github.io/chenxi-kitchen/sitemap.xml
