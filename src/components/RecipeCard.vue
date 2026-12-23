@@ -57,7 +57,7 @@ function highlight(text) {
       </div>
       <div v-if="recipe.timesCooked || recipe.rating || recipe.lastCooked" class="meta-row dim">
         <span v-if="recipe.timesCooked">做过 {{ recipe.timesCooked }} 次</span>
-        <span v-if="recipe.rating">评分 {{ recipe.rating }} / 5</span>
+        <span v-if="recipe.rating" class="stars">{{ '★'.repeat(Math.round(recipe.rating)) }}{{ '☆'.repeat(5 - Math.round(recipe.rating)) }} {{ recipe.rating }}</span>
         <span v-if="recipe.lastCooked">最近 {{ recipe.lastCooked }}</span>
       </div>
     </div>

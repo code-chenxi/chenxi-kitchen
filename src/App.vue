@@ -470,6 +470,17 @@ function issueUrl(r) {
 
 // ---------- 灯箱 ----------
 const lightbox = ref(null)
+let lightboxReturnFocus = null
+watch(lightbox, (v) => {
+  if (v) {
+    lightboxReturnFocus = document.activeElement
+    setTimeout(() => document.querySelector('.lightbox-close')?.focus(), 30)
+  } else if (lightboxReturnFocus?.focus) {
+    lightboxReturnFocus.focus()
+    lightboxReturnFocus = null
+  }
+})
+const stars = (rating) => rating ? '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating)) : ''
 function onArticleClick(e) {
   if (e.target.tagName === 'IMG') lightbox.value = { src: e.target.src, alt: e.target.alt }
 }
@@ -700,7 +711,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <div v-if="current.cleanup"><span>洗碗</span><strong>{{ current.cleanup }}</strong></div>
           <div><span>状态</span><strong>{{ current.status }}</strong></div>
           <div v-if="current.timesCooked"><span>做过</span><strong>{{ current.timesCooked }} 次</strong></div>
-          <div v-if="current.rating"><span>评分</span><strong>{{ current.rating }} / 5</strong></div>
+          <div v-if="current.rating"><span>评分</span><strong class="stars">{{ stars(current.rating) }} {{ current.rating }}</strong></div>
           <div v-if="current.lastCooked"><span>最近一次</span><strong>{{ current.lastCooked }}</strong></div>
         </div>
 
