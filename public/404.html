@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>走错门了 · 晨曦的厨房</title>
+    <style>
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center;
+        background: #fffaf3; color: #3b2a20; text-align: center; padding: 24px;
+        font-family: "JetBrains Mono", "PingFang SC", "Microsoft YaHei", monospace;
+      }
+      .code { font-size: 72px; font-weight: 700; color: #c75b2b; line-height: 1; }
+      p { color: #75594a; line-height: 1.8; }
+      a {
+        display: inline-block; margin-top: 14px; padding: 11px 26px; border-radius: 999px;
+        background: linear-gradient(135deg, #c75b2b, #e8933a); color: #fff;
+        text-decoration: none; font-weight: 700;
+      }
+    </style>
+    <script>
+      // 带 hash 的旧链接自动回工作台对应页
+      if (location.hash) location.replace('/chenxi-kitchen/' + location.hash)
+    </script>
+  </head>
+  <body>
+    <div>
+      <div class="code">404</div>
+      <p>这页不在菜单上。<br />菜谱都在厨房工作台里。</p>
+      <a href="/chenxi-kitchen/">回厨房</a>
+    </div>
+  </body>
+</html>

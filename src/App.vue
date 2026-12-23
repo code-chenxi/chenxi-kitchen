@@ -20,6 +20,12 @@ const page = computed(() => {
   return { name: 'home' }
 })
 const current = computed(() => recipes.find((r) => r.slug === page.value.slug && !r.placeholder))
+watch([page, current], () => {
+  const titles = { home: '晨曦的厨房 · chenxi-kitchen', taste: '口味档案 · 晨曦的厨房', tips: '厨房技巧 · 晨曦的厨房' }
+  document.title = page.value.name === 'detail'
+    ? `${current.value?.title || '菜谱'} · 晨曦的厨房`
+    : titles[page.value.name]
+}, { immediate: true })
 
 // ---------- 主题 ----------
 const theme = ref(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
@@ -353,6 +359,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
 
 <template>
   <div v-if="page.name === 'detail'" class="read-progress" :style="{ width: progress * 100 + '%' }"></div>
+  <a class="skip-link" href="#main" @click.prevent="document.getElementById('main')?.focus()">跳到内容</a>
   <header class="topbar">
     <a class="brand" href="#/">
       <span class="brand-mark" aria-hidden="true">
@@ -376,7 +383,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
     </nav>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <!-- 首页 -->
     <template v-if="page.name === 'home'">
       <section class="hero">
@@ -389,13 +396,11 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <div class="stat"><strong>{{ recipes.length }}</strong><span>全部菜谱</span></div>
         </div>
         </div>
-        <article v-if="featured" class="featured" tabindex="0" role="button"
-          :aria-label="`最近做过：${featured.title}`"
-          @click="openRecipe(featured)" @keydown.enter="openRecipe(featured)">
+        <article v-if="featured" class="featured" @click="openRecipe(featured)">
           <img :src="featured.cover" :alt="featured.title" />
           <div class="featured-info">
             <span class="featured-label">最近做过 · {{ featured.lastCooked }}</span>
-            <strong>{{ featured.title }}</strong>
+            <strong><a :href="`#/recipe/${featured.slug}`" @click.stop>{{ featured.title }}</a></strong>
             <span>{{ featured.time }} · 洗碗{{ featured.cleanup }}</span>
           </div>
         </article>
@@ -408,10 +413,10 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <button v-if="query" class="clear" aria-label="清空搜索" @click="query = ''">✕</button>
         </div>
         <div class="toolbar-row">
-          <div class="chips" role="tablist" aria-label="筛选">
+          <div class="chips" role="group" aria-label="筛选">
             <button
               v-for="p in presets" :key="p"
-              class="chip" :class="{ active: preset === p }"
+              class="chip" :class="{ active: preset === p }" :aria-pressed="preset === p"
               @click="preset = p"
             >{{ p }}<span class="chip-count">{{ presetCount(p) }}</span></button>
           </div>
@@ -439,7 +444,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         <div class="chips tags">
           <button
             v-for="t in allTags" :key="t"
-            class="chip small" :class="{ active: activeTag === t }"
+            class="chip small" :class="{ active: activeTag === t }" :aria-pressed="activeTag === t"
             @click="activeTag = activeTag === t ? '' : t"
           ># {{ t }} · {{ tagCount(t) }}</button>
         </div>
@@ -453,9 +458,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         <article
           v-for="(r, i) in sorted" :key="r.slug" :style="{ animationDelay: Math.min(i, 8) * 60 + 'ms' }"
           class="card" :class="{ placeholder: r.placeholder }"
-          tabindex="0" role="button"
-          :aria-label="r.placeholder ? `${r.title}，还没写配方` : `打开${r.title}`"
-          @click="openRecipe(r)" @keydown.enter="openRecipe(r)"
+          @click="openRecipe(r)"
         >
           <div class="cover">
             <img v-if="r.cover" :src="r.cover" :alt="r.title" loading="lazy" />
@@ -468,7 +471,10 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
             >{{ isFav(r) ? '★' : '☆' }}</button>
           </div>
           <div class="card-body">
-            <h2 v-html="highlight(r.title)"></h2>
+            <h2>
+              <a v-if="!r.placeholder" :href="`#/recipe/${r.slug}`" @click.stop v-html="highlight(r.title)"></a>
+              <button v-else class="title-btn" @click.stop="openRecipe(r)" v-html="highlight(r.title)"></button>
+            </h2>
             <p class="excerpt" v-html="highlight(r.excerpt)"></p>
             <div class="tag-row">
               <span v-for="t in r.tags" :key="t" class="tag" v-html="highlight(t)"></span>
@@ -563,7 +569,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
                 <div class="chips">
                   <button
                     v-for="n in [1, 2, 3, 4]" :key="n"
-                    class="chip small" :class="{ active: servingsNow === n }"
+                    class="chip small" :class="{ active: servingsNow === n }" :aria-pressed="servingsNow === n"
                     @click="servingsChoice = n"
                   >{{ n }} 人</button>
                 </div>
@@ -698,7 +704,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
   <button v-if="showTop" class="to-top" aria-label="回顶部" @click="scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
   <div v-if="toast" class="toast" role="status">{{ toast }}</div>
 
-  <div v-if="lightbox" class="lightbox" @click="lightbox = null">
+  <div v-if="lightbox" class="lightbox" role="dialog" aria-modal="true" :aria-label="lightbox.alt || '大图'" @click="lightbox = null">
     <img :src="lightbox.src" :alt="lightbox.alt" />
     <p v-if="lightbox.alt">{{ lightbox.alt }}</p>
     <button class="lightbox-close" aria-label="关闭大图">✕</button>
