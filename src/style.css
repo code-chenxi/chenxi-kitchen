@@ -447,3 +447,46 @@ html[data-theme='dark'] .article strong { color: var(--accent-2); }
   .scale-row p { grid-column: 1 / -1; }
   .toc { top: 52px; }
 }
+
+/* ---------- 第 3 批：做菜体验 ---------- */
+.wake { font-size: 13px; font-weight: 700; color: var(--good); }
+.wake.dim { color: var(--muted); font-weight: 500; }
+.print-btn { margin-left: auto; }
+.article.cooking { font-size: 16.5px; }
+.ing-progress { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+.ing-group h3 { color: var(--accent); }
+.ing-item {
+  display: flex; align-items: center; gap: 12px; cursor: pointer;
+  padding: 11px 14px; margin-bottom: 8px; min-height: 48px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+.ing-item:hover { border-color: var(--accent-2); }
+.ing-item input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); cursor: pointer; }
+.ing-item.done { opacity: 0.5; }
+.ing-item.done span { text-decoration: line-through; }
+.all-done.small { padding: 12px; font-size: 15px; }
+.step.current { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-soft); }
+.step label { min-height: 44px; }
+.timer-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 2px 62px; }
+.timer-btn {
+  border: 1px solid var(--accent-2); background: var(--accent-soft); color: var(--accent);
+  padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; min-height: 44px;
+  transition: all 0.15s;
+}
+.timer-btn:hover { background: var(--accent); color: #fff; }
+.timer-btn.running { background: var(--accent); color: #fff; }
+@media (max-width: 640px) { .timer-row { margin-left: 0; } }
+
+@media print {
+  .topbar, .footer, .toc, .cooking-bar, .back, .to-top, .toast, .read-progress,
+  .detail-cover, .timer-row, .step-images { display: none !important; }
+  body { background: #fff; color: #222; }
+  .wrap { padding: 0; max-width: none; }
+  .detail { max-width: none; }
+  .article { font-size: 13.5px; line-height: 1.7; }
+  .article img { width: 320px; box-shadow: none; }
+  .info-bar > div, .step, .ing-item { border-color: #ccc; box-shadow: none; break-inside: avoid; }
+  .article h2 { break-after: avoid; }
+  a { color: #222; }
+}

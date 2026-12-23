@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { recipes, allTags, renderBody, searchText, tocOf } from './recipes.js'
+import { recipes, allTags, renderSegments, searchText, tocOf } from './recipes.js'
 
 // ---------- 路由（hash） ----------
 const route = ref(location.hash || '#/')
@@ -80,31 +80,126 @@ function openRecipe(r) {
 // ---------- 详情 / 做菜模式 ----------
 const cooking = ref(false)
 const checked = ref([])
+const ingChecked = ref({})
 watch(current, (r) => {
   cooking.value = false
   checked.value = []
+  ingChecked.value = {}
+  stopTimer()
   if (!r) return
   try {
     checked.value = JSON.parse(localStorage.getItem(`chenxi-kitchen-cooking-${r.slug}`) || '[]')
-  } catch { checked.value = [] }
+    ingChecked.value = JSON.parse(localStorage.getItem(`chenxi-kitchen-ingredients-${r.slug}`) || '{}')
+  } catch { checked.value = []; ingChecked.value = {} }
 }, { immediate: true })
 
-const bodyParts = computed(() =>
-  current.value ? renderBody(current.value, { omitSteps: cooking.value }) : { before: '', after: '' },
+const segments = computed(() =>
+  current.value
+    ? renderSegments(current.value, cooking.value ? ['食材', '步骤'] : [])
+    : [],
 )
 const doneCount = computed(() => checked.value.filter(Boolean).length)
+const currentStep = computed(() => {
+  const i = current.value?.steps.findIndex((_, idx) => !checked.value[idx])
+  return i === -1 ? -1 : i
+})
+const ingTotal = computed(() =>
+  current.value ? current.value.ingredients.reduce((n, g) => n + g.items.length, 0) : 0,
+)
+const ingDone = computed(() => Object.values(ingChecked.value).filter(Boolean).length)
+
+function save(key, value) {
+  try { localStorage.setItem(`chenxi-kitchen-${key}-${current.value.slug}`, JSON.stringify(value)) } catch {}
+}
 function toggleStep(i) {
   checked.value[i] = !checked.value[i]
-  try {
-    localStorage.setItem(
-      `chenxi-kitchen-cooking-${current.value.slug}`,
-      JSON.stringify(checked.value),
-    )
-  } catch {}
+  save('cooking', checked.value)
+  if (checked.value[i] && currentStep.value >= 0) {
+    setTimeout(() => {
+      document.querySelectorAll('.step')[currentStep.value]
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 80)
+  }
+}
+function toggleIngredient(key) {
+  ingChecked.value[key] = !ingChecked.value[key]
+  save('ingredients', ingChecked.value)
 }
 function resetSteps() {
   checked.value = []
-  try { localStorage.removeItem(`chenxi-kitchen-cooking-${current.value.slug}`) } catch {}
+  ingChecked.value = {}
+  try {
+    localStorage.removeItem(`chenxi-kitchen-cooking-${current.value.slug}`)
+    localStorage.removeItem(`chenxi-kitchen-ingredients-${current.value.slug}`)
+  } catch {}
+}
+
+// 屏幕常亮：做菜模式自动申请，不支持静默降级
+const wakeState = ref('') // '' | 'on' | 'unsupported'
+let wakeLock = null
+async function requestWake() {
+  if (!('wakeLock' in navigator)) { wakeState.value = 'unsupported'; return }
+  try {
+    wakeLock = await navigator.wakeLock.request('screen')
+    wakeState.value = 'on'
+    wakeLock.addEventListener('release', () => { if (cooking.value) wakeState.value = '' })
+  } catch { wakeState.value = 'unsupported' }
+}
+async function releaseWake() {
+  try { await wakeLock?.release() } catch {}
+  wakeLock = null
+  wakeState.value = ''
+}
+watch(cooking, (on) => (on ? requestWake() : releaseWake()))
+function onVisibility() {
+  if (cooking.value && document.visibilityState === 'visible' && wakeState.value !== 'on') requestWake()
+}
+onMounted(() => document.addEventListener('visibilitychange', onVisibility))
+onUnmounted(() => { document.removeEventListener('visibilitychange', onVisibility); releaseWake(); stopTimer() })
+
+// 步骤计时器
+const timer = ref(null) // { key, label, remain }
+let timerInt = null
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60)
+  const s = sec % 60
+  return m ? `${m}:${String(s).padStart(2, '0')}` : `${s} 秒`
+}
+function beep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)()
+    ;[0, 0.35, 0.7].forEach((t) => {
+      const o = ctx.createOscillator()
+      const g = ctx.createGain()
+      o.frequency.value = 880
+      g.gain.setValueAtTime(0.18, ctx.currentTime + t)
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.3)
+      o.connect(g).connect(ctx.destination)
+      o.start(ctx.currentTime + t)
+      o.stop(ctx.currentTime + t + 0.32)
+    })
+  } catch {}
+  try { navigator.vibrate?.([200, 100, 200]) } catch {}
+}
+function startTimer(key, t) {
+  stopTimer()
+  const endsAt = Date.now() + t.seconds * 1000
+  timer.value = { key, label: t.label, remain: t.seconds }
+  timerInt = setInterval(() => {
+    const remain = Math.round((endsAt - Date.now()) / 1000)
+    if (remain <= 0) {
+      stopTimer()
+      beep()
+      showToast(`⏰ ${t.label}到点，看火候！`)
+    } else {
+      timer.value = { key, label: t.label, remain }
+    }
+  }, 250)
+}
+function stopTimer() {
+  clearInterval(timerInt)
+  timerInt = null
+  timer.value = null
 }
 
 // ---------- 灯箱 ----------
@@ -136,6 +231,7 @@ function onScroll() {
 onMounted(() => { addEventListener('scroll', onScroll, { passive: true }); onScroll() })
 onUnmounted(() => removeEventListener('scroll', onScroll))
 
+function printPage() { window.print() }
 const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c] || 'ok'
 </script>
 
@@ -284,44 +380,76 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
               <div class="progress-fill" :style="{ width: current.steps.length ? (doneCount / current.steps.length) * 100 + '%' : '0%' }"></div>
             </div>
             <span class="progress-text">{{ doneCount }} / {{ current.steps.length }}</span>
+            <span v-if="wakeState === 'on'" class="wake">🔆 屏幕常亮中</span>
+            <span v-else-if="wakeState === 'unsupported'" class="wake dim">此浏览器不支持常亮</span>
             <button class="btn ghost" @click="resetSteps">重置</button>
           </template>
+          <button class="btn ghost print-btn" @click="printPage">🖨 打印</button>
         </div>
 
         <nav v-if="toc.length > 2" class="toc" aria-label="本页目录">
           <button v-for="t in toc" :key="t.id" @click="jumpTo(t.id)">{{ t.text }}</button>
         </nav>
 
-        <div class="article" @click="onArticleClick">
-          <div v-html="bodyParts.before"></div>
+        <div class="article" :class="{ cooking }" @click="onArticleClick">
+          <template v-for="(seg, si) in segments" :key="si">
+            <div v-if="seg.type === 'html'" v-html="seg.html"></div>
 
-          <template v-if="cooking">
-            <h2 id="sec-steps">步骤</h2>
-            <ol class="step-list">
-              <li
-                v-for="(s, i) in current.steps" :key="i"
-                class="step" :class="{ done: checked[i] }"
-              >
-                <label>
-                  <input type="checkbox" :checked="!!checked[i]" @change="toggleStep(i)" />
-                  <span class="step-num">{{ i + 1 }}</span>
-                  <span class="step-text" v-html="s.html"></span>
-                </label>
-                <div v-if="s.images.length" class="step-images">
-                  <img
-                    v-for="img in s.images" :key="img.src"
-                    :src="img.src" :alt="img.alt" loading="lazy"
-                    @click="lightbox = img"
+            <template v-else-if="seg.name === '食材'">
+              <h2 id="sec-ingredients">食材 <span class="ing-progress">备齐 {{ ingDone }} / {{ ingTotal }}</span></h2>
+              <div v-for="g in current.ingredients" :key="g.name" class="ing-group">
+                <h3 v-if="g.name">{{ g.name }}</h3>
+                <label
+                  v-for="item in g.items" :key="item"
+                  class="ing-item" :class="{ done: ingChecked[g.name + item] }"
+                >
+                  <input
+                    type="checkbox" :checked="!!ingChecked[g.name + item]"
+                    @change="toggleIngredient(g.name + item)"
                   />
-                </div>
-              </li>
-            </ol>
-            <p v-if="doneCount === current.steps.length && current.steps.length" class="all-done">
-              🎉 全部做完，开饭！
-            </p>
-          </template>
+                  <span>{{ item }}</span>
+                </label>
+              </div>
+              <p v-if="ingTotal && ingDone === ingTotal" class="all-done small">🧺 食材备齐，开火！</p>
+            </template>
 
-          <div v-html="bodyParts.after"></div>
+            <template v-else-if="seg.name === '步骤'">
+              <h2 id="sec-steps">步骤</h2>
+              <ol class="step-list">
+                <li
+                  v-for="(st, i) in current.steps" :key="i"
+                  class="step" :class="{ done: checked[i], current: i === currentStep }"
+                >
+                  <label>
+                    <input type="checkbox" :checked="!!checked[i]" @change="toggleStep(i)" />
+                    <span class="step-num">{{ i + 1 }}</span>
+                    <span class="step-text" v-html="st.html"></span>
+                  </label>
+                  <div v-if="st.timers.length" class="timer-row">
+                    <template v-for="(t, ti) in st.timers" :key="ti">
+                      <button
+                        v-if="timer && timer.key === i + '-' + ti"
+                        class="timer-btn running" @click="stopTimer"
+                      >⏳ {{ fmtTime(timer.remain) }} · 点我取消</button>
+                      <button v-else class="timer-btn" @click="startTimer(i + '-' + ti, t)">
+                        ⏱ 计时 {{ t.label }}
+                      </button>
+                    </template>
+                  </div>
+                  <div v-if="st.images.length" class="step-images">
+                    <img
+                      v-for="img in st.images" :key="img.src"
+                      :src="img.src" :alt="img.alt" loading="lazy"
+                      @click="lightbox = img"
+                    />
+                  </div>
+                </li>
+              </ol>
+              <p v-if="doneCount === current.steps.length && current.steps.length" class="all-done">
+                🎉 全部做完，开饭！
+              </p>
+            </template>
+          </template>
         </div>
       </article>
     </template>
