@@ -547,3 +547,11 @@ html[data-theme='dark'] mark { background: #7a5518; color: #ffe9c4; }
   .toolbar-actions { width: 100%; }
   .draw-btn { flex: 1; }
 }
+
+/* ---------- 第 5 批：份量与清单 ---------- */
+.bar-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.servings-row {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin: 0 0 16px; font-size: 14px; color: var(--muted);
+}
+.servings-note { color: var(--accent); font-weight: 700; font-size: 13px; }

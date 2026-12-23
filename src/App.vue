@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { recipes, allTags, renderSegments, searchText, tocOf } from './recipes.js'
+import { recipes, allTags, renderSegments, searchText, tocOf, scaleIngredient, baseServings } from './recipes.js'
 
 // ---------- 路由（hash） ----------
 const route = ref(location.hash || '#/')
@@ -297,6 +297,40 @@ function onScroll() {
 onMounted(() => { addEventListener('scroll', onScroll, { passive: true }); onScroll() })
 onUnmounted(() => removeEventListener('scroll', onScroll))
 
+const servingsChoice = ref(null) // null = 配方基准人数
+watch(current, () => (servingsChoice.value = null))
+const servingsNow = computed(() => servingsChoice.value ?? (current.value ? baseServings(current.value) : 2))
+const scaleFactor = computed(() =>
+  current.value ? servingsNow.value / baseServings(current.value) : 1,
+)
+const scaledItem = (item) => scaleIngredient(item, scaleFactor.value)
+
+async function copyText(text, okMsg) {
+  try {
+    await navigator.clipboard.writeText(text)
+    showToast(okMsg)
+  } catch {
+    const ta = document.createElement('textarea')
+    ta.value = text
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy'); showToast(okMsg) }
+    catch { showToast('复制失败，长按手动复制吧') }
+    ta.remove()
+  }
+}
+function copyShoppingList() {
+  const r = current.value
+  const lines = [`🛒 ${r.title}（${servingsNow.value} 人份）`]
+  for (const g of r.ingredients) {
+    if (g.name) lines.push(`【${g.name}】`)
+    for (const item of g.items) lines.push(`- ${scaledItem(item)}`)
+  }
+  copyText(lines.join('\n'), '购物清单已复制')
+}
+function copyShareLink() {
+  copyText(location.href, '链接已复制，发给谁都行')
+}
 function printPage() { window.print() }
 const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c] || 'ok'
 </script>
@@ -489,7 +523,11 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
             <span v-else-if="wakeState === 'unsupported'" class="wake dim">此浏览器不支持常亮</span>
             <button class="btn ghost" @click="resetSteps">重置</button>
           </template>
-          <button class="btn ghost print-btn" @click="printPage">🖨 打印</button>
+          <span class="bar-actions">
+            <button class="btn ghost" @click="copyShoppingList">🛒 购物清单</button>
+            <button class="btn ghost" @click="copyShareLink">🔗 分享</button>
+            <button class="btn ghost" @click="printPage">🖨 打印</button>
+          </span>
         </div>
 
         <nav v-if="toc.length > 2" class="toc" aria-label="本页目录">
@@ -502,6 +540,17 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
 
             <template v-else-if="seg.name === '食材'">
               <h2 id="sec-ingredients">食材 <span class="ing-progress">备齐 {{ ingDone }} / {{ ingTotal }}</span></h2>
+              <div class="servings-row">
+                <span>做几人份</span>
+                <div class="chips">
+                  <button
+                    v-for="n in [1, 2, 3, 4]" :key="n"
+                    class="chip small" :class="{ active: servingsNow === n }"
+                    @click="servingsChoice = n"
+                  >{{ n }} 人</button>
+                </div>
+                <span v-if="scaleFactor !== 1" class="servings-note">用量已按 ×{{ scaleFactor }} 换算</span>
+              </div>
               <div v-for="g in current.ingredients" :key="g.name" class="ing-group">
                 <h3 v-if="g.name">{{ g.name }}</h3>
                 <label
@@ -512,7 +561,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
                     type="checkbox" :checked="!!ingChecked[g.name + item]"
                     @change="toggleIngredient(g.name + item)"
                   />
-                  <span>{{ item }}</span>
+                  <span>{{ scaledItem(item) }}</span>
                 </label>
               </div>
               <p v-if="ingTotal && ingDone === ingTotal" class="all-done small">🧺 食材备齐，开火！</p>
