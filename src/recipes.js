@@ -241,3 +241,16 @@ export function renderSegments(recipe, omitSections = []) {
     i % 2 === 1 ? { type: 'section', name: part } : { type: 'html', html: part },
   ).filter((seg) => seg.type === 'section' || seg.html.trim())
 }
+
+// 份量换算：只换食材条目里的第一个数字（少许/适量没有数字，不动）
+export function scaleIngredient(item, factor) {
+  if (factor === 1) return item
+  return item.replace(/\d+(?:\.\d+)?/, (m) => {
+    const v = Math.round(parseFloat(m) * factor * 10) / 10
+    return Number.isInteger(v) ? String(v) : String(v)
+  })
+}
+export function baseServings(recipe) {
+  const n = parseInt((recipe.servings || '').match(/\d+/)?.[0] || '2', 10)
+  return Number.isNaN(n) || n < 1 ? 2 : n
+}
