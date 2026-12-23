@@ -284,6 +284,55 @@ function stopTimer() {
   timer.value = null
 }
 
+// ---------- 最近看过 / 相关菜谱 / 本地做菜记录 ----------
+const recentSlugs = ref([])
+try { recentSlugs.value = JSON.parse(localStorage.getItem('chenxi-kitchen-recent') || '[]') } catch {}
+watch(current, (r) => {
+  if (!r) return
+  recentSlugs.value = [r.slug, ...recentSlugs.value.filter((x) => x !== r.slug)].slice(0, 4)
+  try { localStorage.setItem('chenxi-kitchen-recent', JSON.stringify(recentSlugs.value)) } catch {}
+})
+const recentRecipes = computed(() =>
+  recentSlugs.value.map((slug) => recipes.find((r) => r.slug === slug)).filter(Boolean),
+)
+const related = computed(() => {
+  if (!current.value) return []
+  return recipes
+    .filter((r) => r.slug !== current.value.slug)
+    .map((r) => ({ r, shared: r.tags.filter((t) => current.value.tags.includes(t)).length }))
+    .filter((x) => x.shared > 0)
+    .sort((a, b) => b.shared - a.shared)
+    .map((x) => x.r)
+})
+const cookLog = ref([])
+try { cookLog.value = JSON.parse(localStorage.getItem('chenxi-kitchen-cook-log') || '[]') } catch {}
+const loggedToday = computed(() =>
+  current.value && cookLog.value.some(
+    (e) => e.slug === current.value.slug && e.date === new Date().toISOString().slice(0, 10),
+  ),
+)
+function logCooked() {
+  cookLog.value = [
+    { slug: current.value.slug, title: current.value.title, date: new Date().toISOString().slice(0, 10) },
+    ...cookLog.value,
+  ]
+  try { localStorage.setItem('chenxi-kitchen-cook-log', JSON.stringify(cookLog.value)) } catch {}
+  showToast('已记在本机，记得回仓库更新实测')
+}
+function recordIssueUrl(r) {
+  const title = encodeURIComponent(`[实测记录] ${r.title}`)
+  const body = encodeURIComponent(
+    `${new Date().toISOString().slice(0, 10)} 做了一次「${r.title}」。\n\n- 味道：\n- 调整：\n- 评分（/5）：\n\n做完更新 recipes/${r.slug}.md 的 status/times_cooked/rating/last_cooked。`,
+  )
+  return `https://github.com/code-chenxi/chenxi-kitchen/issues/new?title=${title}&body=${body}`
+}
+const refRelated = computed(() => {
+  if (!refDetail.value || !refIndex.value) return []
+  return refIndex.value.recipes
+    .filter((r) => r.category === refDetail.value.category && r.slug !== refDetail.value.slug)
+    .slice(0, 3)
+})
+
 // ---------- 参考菜谱库（HowToCook，懒加载，与我的菜谱隔离） ----------
 const refIndex = ref(null)
 const refLoading = ref(false)
@@ -339,7 +388,7 @@ async function loadRefDetail(slug) {
 }
 watch(page, (p) => {
   if (p.name === 'reference') loadRefIndex()
-  if (p.name === 'ref-detail') loadRefDetail(p.slug)
+  if (p.name === 'ref-detail') { loadRefIndex(); loadRefDetail(p.slug) }
 }, { immediate: true })
 function openRef(r) { location.hash = `#/reference/${r.slug}` }
 function issueUrl(r) {
@@ -519,6 +568,10 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         </div>
       </section>
 
+      <p v-if="recentRecipes.length && !query" class="recent-row">
+        最近看过：
+        <a v-for="r in recentRecipes" :key="r.slug" :href="`#/recipe/${r.slug}`">{{ r.title }}</a>
+      </p>
       <p class="result-count">
         显示 {{ sorted.length }} 道<template v-if="preset !== '全部' || activeTag || query">
           · <button class="link-btn" @click="resetFilters">清掉筛选</button></template>
@@ -696,12 +749,27 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
                   </div>
                 </li>
               </ol>
-              <p v-if="doneCount === current.steps.length && current.steps.length" class="all-done">
-                🎉 全部做完，开饭！
-              </p>
+              <div v-if="doneCount === current.steps.length && current.steps.length" class="all-done-card">
+                <p>🎉 全部做完，开饭！</p>
+                <div class="all-done-actions">
+                  <button v-if="!loggedToday" class="btn primary" @click="logCooked">记一次（只存本机）</button>
+                  <span v-else class="dim">今天已记在本机 ✓</span>
+                  <a class="btn ghost" :href="recordIssueUrl(current)" target="_blank" rel="noreferrer">回仓库更新实测 ↗</a>
+                </div>
+              </div>
             </template>
           </template>
         </div>
+
+        <section v-if="related.length" class="related">
+          <h2>相关菜谱</h2>
+          <div class="related-row">
+            <a v-for="r in related" :key="r.slug" class="related-card" :href="`#/recipe/${r.slug}`">
+              <strong>{{ r.title }}</strong>
+              <span>{{ r.status }} · {{ r.time }} · 洗碗{{ r.cleanup }}</span>
+            </a>
+          </div>
+        </section>
       </article>
     </template>
 
@@ -803,6 +871,15 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <span class="ref-note">会跳到 GitHub 预填一个 Issue，确认后创建</span>
         </div>
         <div class="article" @click="onArticleClick" v-html="refDetail.html"></div>
+        <section v-if="refRelated.length" class="related">
+          <h2>同分类参考</h2>
+          <div class="related-row">
+            <a v-for="r in refRelated" :key="r.slug" class="related-card" :href="`#/reference/${r.slug}`">
+              <strong>{{ r.title }}</strong>
+              <span>参考 · 难度{{ r.difficulty || '未知' }}<template v-if="r.calories"> · {{ r.calories }} 大卡</template></span>
+            </a>
+          </div>
+        </section>
       </article>
       <section v-else class="empty">
         <div class="empty-icon">🤔</div>
