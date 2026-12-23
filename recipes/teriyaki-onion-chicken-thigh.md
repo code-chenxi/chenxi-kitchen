@@ -79,6 +79,8 @@ last_cooked: 2026-12-22
 
 ## 下次改进
 
+- 参考比例：[HowToCook 照烧鸡腿饭](https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E7%85%A7%E7%83%A7%E9%B8%A1%E8%85%BF%E9%A5%AD.md) 500g 鸡腿的汁是生抽 30ml / 蜂蜜 15ml / 老抽 12ml / 水 30ml，老抽比我家修正版重；正文修正版汁量不动，下次对比着尝。
+
 - 按修正版汁量再做一次，确认咸甜是否正好，回来打分。
 - 补一张装盘成品图（这次只有过程图）。
 - 洗碗提示：收汁的锅趁热冲，凉了糖汁黏锅。

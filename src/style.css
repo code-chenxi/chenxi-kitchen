@@ -559,3 +559,25 @@ html[data-theme='dark'] mark { background: #7a5518; color: #ffe9c4; }
   border: 1px solid var(--accent-2); background: var(--accent-soft); color: var(--accent);
   padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; white-space: nowrap;
 }
+
+/* ---------- 第 7 批：厨房技巧 ---------- */
+.inline-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.tips-grid {
+  display: grid; gap: 18px; margin-top: 26px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+.tip-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.tip-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.tip-icon { font-size: 28px; }
+.tip-head h2 { margin: 0; font-size: 19px; }
+.tip-intro { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
+.tip-card ul { margin: 0 0 16px; padding-left: 1.3em; font-size: 14px; line-height: 1.8; }
+.tip-card li { margin-bottom: 8px; }
+.tip-card li::marker { color: var(--accent); }
+.tip-source { margin-top: auto; font-size: 12.5px; color: var(--muted); }
+.tip-source:hover { color: var(--accent); }
+@media (max-width: 640px) { .tips-grid { grid-template-columns: 1fr; } }

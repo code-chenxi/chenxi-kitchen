@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { tips } from './tips.js'
 import { recipes, allTags, renderSegments, searchText, tocOf, scaleIngredient, baseServings } from './recipes.js'
 
 // ---------- 路由（hash） ----------
@@ -15,6 +16,7 @@ const page = computed(() => {
   const h = route.value.replace(/^#/, '')
   if (h.startsWith('/recipe/')) return { name: 'detail', slug: decodeURIComponent(h.slice(8)) }
   if (h === '/taste') return { name: 'taste' }
+  if (h === '/tips') return { name: 'tips' }
   return { name: 'home' }
 })
 const current = computed(() => recipes.find((r) => r.slug === page.value.slug && !r.placeholder))
@@ -362,7 +364,8 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
       <span class="brand-text">晨曦的厨房<small>chenxi-kitchen</small></span>
     </a>
     <nav class="nav">
-      <a href="#/" :class="{ active: page.name !== 'taste' }">菜谱库</a>
+      <a href="#/" :class="{ active: page.name === 'home' || page.name === 'detail' }">菜谱库</a>
+      <a href="#/tips" :class="{ active: page.name === 'tips' }">厨房技巧</a>
       <a href="#/taste" :class="{ active: page.name === 'taste' }">口味档案</a>
       <a href="https://github.com/code-chenxi/chenxi-kitchen" target="_blank" rel="noreferrer">GitHub</a>
       <button v-if="installPrompt" class="install-btn" @click="installApp">装到桌面</button>
@@ -629,6 +632,26 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
       <p>这道菜还没入仓，或者链接写错了。</p>
       <a class="btn" href="#/">回菜谱库</a>
     </section>
+
+    <!-- 厨房技巧 -->
+    <template v-else-if="page.name === 'tips'">
+      <section class="hero small">
+        <h1>厨房技巧</h1>
+        <p>参考 <a class="inline-link" href="https://github.com/Anduin2017/HowToCook" target="_blank" rel="noreferrer">HowToCook 程序员做饭指南</a> 改写浓缩，挑我家厨房用得上的。</p>
+      </section>
+      <section class="tips-grid">
+        <article v-for="t in tips" :key="t.title" class="tip-card">
+          <div class="tip-head"><span class="tip-icon">{{ t.icon }}</span><h2>{{ t.title }}</h2></div>
+          <p class="tip-intro">{{ t.intro }}</p>
+          <ul>
+            <li v-for="pt in t.points" :key="pt">{{ pt }}</li>
+          </ul>
+          <a class="tip-source" :href="t.source.url" target="_blank" rel="noreferrer">
+            来源：{{ t.source.name }} ↗
+          </a>
+        </article>
+      </section>
+    </template>
 
     <!-- 口味档案 -->
     <template v-else>
