@@ -1,6 +1,6 @@
 // 厨房工作台 Service Worker：同源资源预缓存 + 运行时缓存，厨房没网也能看菜谱。
 // 安装时解析 index.html 与 JS，把 JS/CSS/字体/实拍图一并预缓存（首访后即可离线）。
-const CACHE = 'chenxi-kitchen-v2'
+const CACHE = 'chenxi-kitchen-v3'
 const BASE = '/chenxi-kitchen/'
 
 async function precache() {
@@ -25,7 +25,7 @@ async function precache() {
       for (const m of css.matchAll(/url\(([^)]+)\)/g)) {
         const ref = m[1].replace(/["']/g, '')
         if (ref.startsWith(BASE)) urls.add(ref)
-        else if (!ref.startsWith('data:')) urls.add(new URL(ref, location.origin + u).pathname)
+        else if (!ref.startsWith('data:') && ref.endsWith('.woff2')) urls.add(new URL(ref, location.origin + u).pathname)
       }
     }
   } catch { /* 预缓存失败不挡安装，运行时缓存兜底 */ }
