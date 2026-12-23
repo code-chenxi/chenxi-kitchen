@@ -691,3 +691,5 @@ input[type='checkbox'] { accent-color: var(--accent); }
   .nav { overflow-x: auto; scrollbar-width: none; min-width: 0; }
   .nav::-webkit-scrollbar { display: none; }
 }
+
+.stars { color: var(--accent-strong); letter-spacing: 1px; }
