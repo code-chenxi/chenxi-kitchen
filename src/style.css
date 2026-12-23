@@ -605,3 +605,10 @@ html[data-theme='dark'] .timer-btn:hover, html[data-theme='dark'] .timer-btn.run
 .all-done-card p { margin: 0 0 12px; font-weight: 700; }
 .all-done-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
 .all-done-actions .dim { color: var(--muted); font-size: 13px; }
+
+.ref-sort { flex: none; }
+.cook-log p { display: flex; gap: 14px; margin: 6px 0; font-size: 14px; }
+.cook-log span { color: var(--muted); }
+.cook-log a { color: var(--accent-strong); text-decoration: none; font-weight: 600; }
+.cook-log .dim, .dim { color: var(--muted); font-size: 13px; }
+@media (max-width: 720px) { .ref-sort { order: 3; width: 100%; overflow-x: auto; } }
