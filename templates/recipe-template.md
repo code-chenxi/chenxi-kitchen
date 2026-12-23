@@ -10,6 +10,7 @@ status: 待尝试                   # 待尝试 / 已实测
 times_cooked: 0
 rating:                          # 5 分制，做完再打
 last_cooked:                     # YYYY-MM-DD
+cover:                           # 可选，封面图路径如 ../assets/<slug>/step-2.jpg，不填用第一张图
 ---
 
 # 菜名

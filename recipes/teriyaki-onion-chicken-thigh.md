@@ -10,6 +10,7 @@ status: 已实测
 times_cooked: 1
 rating:
 last_cooked: 2026-12-22
+cover: ../assets/teriyaki-onion-chicken-thigh/step-2-golden.jpg
 ---
 
 # 洋葱照烧鸡腿排

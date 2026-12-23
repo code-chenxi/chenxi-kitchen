@@ -130,7 +130,7 @@ function buildRecipe(path, raw) {
     rating: meta.rating ? Number(meta.rating) : null,
     lastCooked: meta.last_cooked || '',
     excerpt: firstParagraph(content),
-    cover: images[0]?.src || null,
+    cover: meta.cover ? assetUrl(meta.cover) : images[0]?.src || null,
     images,
     steps: parseSteps(content),
     ingredients: parseIngredients(content),

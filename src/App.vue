@@ -72,6 +72,12 @@ function resetFilters() {
 
 // 排序
 const sortBy = ref('default')
+const sortOpen = ref(false)
+const sortLabel = computed(() => sortOptions.find((o) => o.value === sortBy.value)?.label)
+function pickSort(v) { sortBy.value = v; sortOpen.value = false }
+onMounted(() => document.addEventListener('click', (e) => {
+  if (!e.target.closest('.sort-wrap')) sortOpen.value = false
+}))
 const sortOptions = [
   { value: 'default', label: '默认排序' },
   { value: 'recent', label: '最近做过' },
@@ -282,15 +288,11 @@ function onArticleClick(e) {
   if (e.target.tagName === 'IMG') lightbox.value = { src: e.target.src, alt: e.target.alt }
 }
 function onKey(e) {
-  if (e.key === 'Escape') lightbox.value = null
+  if (e.key === 'Escape') { lightbox.value = null; sortOpen.value = false }
 }
 onMounted(() => window.addEventListener('keydown', onKey))
 onUnmounted(() => window.removeEventListener('keydown', onKey))
 
-const featured = computed(
-  () => recipes.filter((r) => r.status === '已实测' && r.cover)
-    .sort((a, b) => (b.lastCooked || '').localeCompare(a.lastCooked || ''))[0],
-)
 const toc = computed(() => (current.value ? tocOf(current.value) : []))
 function jumpTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -387,49 +389,54 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
     <!-- 首页 -->
     <template v-if="page.name === 'home'">
       <section class="hero">
-        <div class="hero-main">
-        <h1>只收自己在家<br />真正做过的菜</h1>
-        <p>每篇带实拍图、调味修正记录和下次改进。配方不是抄来的标准答案，是我家厨房里验证过的版本。</p>
-        <div class="stats">
-          <div class="stat"><strong>{{ testedCount }}</strong><span>已实测</span></div>
-          <div class="stat"><strong>{{ toTryCount }}</strong><span>待尝试</span></div>
-          <div class="stat"><strong>{{ recipes.length }}</strong><span>全部菜谱</span></div>
+        <div class="hero-text">
+          <h1>菜谱库</h1>
+          <p>只收自己在家真正做过的菜，每篇带实拍图和调味修正记录。</p>
         </div>
-        </div>
-        <article v-if="featured" class="featured" @click="openRecipe(featured)">
-          <img :src="featured.cover" :alt="featured.title" />
-          <div class="featured-info">
-            <span class="featured-label">最近做过 · {{ featured.lastCooked }}</span>
-            <strong><a :href="`#/recipe/${featured.slug}`" @click.stop>{{ featured.title }}</a></strong>
-            <span>{{ featured.time }} · 洗碗{{ featured.cleanup }}</span>
-          </div>
-        </article>
+        <p class="hero-stats">
+          已实测 <strong>{{ testedCount }}</strong> · 待尝试 <strong>{{ toTryCount }}</strong> · 共 <strong>{{ recipes.length }}</strong> 道
+        </p>
       </section>
 
       <section class="toolbar">
-        <div class="search">
-          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input v-model="query" type="search" placeholder="搜菜名、标签、食材…" aria-label="搜索菜谱" />
-          <button v-if="query" class="clear" aria-label="清空搜索" @click="query = ''">✕</button>
+        <div class="toolbar-main">
+          <div class="search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input v-model="query" type="search" placeholder="搜菜名、标签、食材…" aria-label="搜索菜谱" />
+            <button v-if="query" class="clear" aria-label="清空搜索" @click="query = ''">✕</button>
+          </div>
+          <button class="btn draw-btn" @click="drawDish">🎲 今天吃什么</button>
+          <div class="sort-wrap">
+            <button class="sort-btn" aria-haspopup="listbox" :aria-expanded="sortOpen" @click="sortOpen = !sortOpen">
+              {{ sortLabel }} <span class="sort-caret">▾</span>
+            </button>
+            <ul v-if="sortOpen" class="sort-menu" role="listbox" aria-label="排序方式">
+              <li v-for="o in sortOptions" :key="o.value">
+                <button
+                  role="option" :aria-selected="sortBy === o.value"
+                  :class="{ selected: sortBy === o.value }" @click="pickSort(o.value)"
+                ><span class="sort-check">{{ sortBy === o.value ? '✓' : '' }}</span>{{ o.label }}</button>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div class="toolbar-row">
-          <div class="chips" role="group" aria-label="筛选">
-            <button
-              v-for="p in presets" :key="p"
-              class="chip" :class="{ active: preset === p }" :aria-pressed="preset === p"
-              @click="preset = p"
-            >{{ p }}<span class="chip-count">{{ presetCount(p) }}</span></button>
-          </div>
-          <div class="toolbar-actions">
-            <button class="btn draw-btn" @click="drawDish">🎲 今天吃什么</button>
-            <select v-model="sortBy" class="sort-select" aria-label="排序方式">
-              <option v-for="o in sortOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
-            </select>
-          </div>
+        <div class="chips scroll-x" role="group" aria-label="筛选">
+          <button
+            v-for="p in presets" :key="p"
+            class="chip" :class="{ active: preset === p }" :aria-pressed="preset === p"
+            @click="preset = p"
+          >{{ p }}<span class="chip-count">{{ presetCount(p) }}</span></button>
+        </div>
+        <div class="chips tags scroll-x" role="group" aria-label="标签筛选">
+          <button
+            v-for="t in allTags" :key="t"
+            class="chip small" :class="{ active: activeTag === t }" :aria-pressed="activeTag === t"
+            @click="activeTag = activeTag === t ? '' : t"
+          ># {{ t }} · {{ tagCount(t) }}</button>
         </div>
         <div v-if="draw" class="draw-card" :class="{ drawing }">
           <img v-if="draw.cover" :src="draw.cover" :alt="draw.title" />
-          <div v-else class="draw-fallback">{{ draw.title.replace(/^家常/, '').slice(0, 1) }}</div>
+          <div v-else class="draw-fallback">{{ draw.title }}</div>
           <div class="draw-info">
             <span>{{ drawing ? '抽签中…' : '今天就吃它' }}</span>
             <strong>{{ draw.title }}</strong>
@@ -440,13 +447,6 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
             <button class="btn" @click="drawDish">再抽一次</button>
             <button class="btn ghost" @click="draw = null">收起</button>
           </div>
-        </div>
-        <div class="chips tags">
-          <button
-            v-for="t in allTags" :key="t"
-            class="chip small" :class="{ active: activeTag === t }" :aria-pressed="activeTag === t"
-            @click="activeTag = activeTag === t ? '' : t"
-          ># {{ t }} · {{ tagCount(t) }}</button>
         </div>
       </section>
 
@@ -462,7 +462,11 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         >
           <div class="cover">
             <img v-if="r.cover" :src="r.cover" :alt="r.title" loading="lazy" />
-            <div v-else class="cover-fallback"><span>{{ r.title.replace(/^家常/, '').slice(0, 1) }}</span></div>
+            <div v-else class="cover-fallback">
+              <span class="ph-icon">🍽</span>
+              <strong>{{ r.title }}</strong>
+              <small>{{ r.status }} · 还没实拍图</small>
+            </div>
             <span class="badge" :class="r.status === '已实测' ? 'tested' : 'totry'">{{ r.status }}</span>
             <button
               v-if="!r.placeholder" class="fav-btn" :class="{ on: isFav(r) }"
