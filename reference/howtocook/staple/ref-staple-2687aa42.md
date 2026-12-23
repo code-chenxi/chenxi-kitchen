@@ -77,7 +77,7 @@ graph TD
 
 ### 成品
 
-![日式肥牛丼饭](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E6%97%A5%E5%BC%8F%E8%82%A5%E7%89%9B%E4%B8%BC%E9%A5%AD/./%E6%88%90%E5%93%81.png)
+![日式肥牛丼饭](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E6%97%A5%E5%BC%8F%E8%82%A5%E7%89%9B%E4%B8%BC%E9%A5%AD/./%E6%88%90%E5%93%81.png)
 
 ### 参考资料
 

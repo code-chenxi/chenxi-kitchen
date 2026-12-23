@@ -32,7 +32,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 4. 起锅烧油，放入姜片、蒜粒、小米椒煸炒 30-45 S ，倒入莴笋中
 5. 搅拌充分，端盘
 
-![凉拌莴笋-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E8%8E%B4%E7%AC%8B/./1.jpeg)
+![凉拌莴笋-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E8%8E%B4%E7%AC%8B/./1.jpeg)
 
 ## 火候要点
 

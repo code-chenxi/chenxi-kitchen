@@ -46,8 +46,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 9. 中火烧干汁，加入料酒、葱花 出锅
 10. 摆上西蓝花
 
-![蚝油三鲜菇-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E4%B8%89%E9%B2%9C%E8%8F%87/./1.jpeg)
-![蚝油三鲜菇-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E4%B8%89%E9%B2%9C%E8%8F%87/./2.jpeg)
+![蚝油三鲜菇-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E4%B8%89%E9%B2%9C%E8%8F%87/./1.jpeg)
+![蚝油三鲜菇-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E4%B8%89%E9%B2%9C%E8%8F%87/./2.jpeg)
 
 ## 火候要点
 

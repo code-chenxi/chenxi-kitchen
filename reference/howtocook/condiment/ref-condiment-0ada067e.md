@@ -31,10 +31,10 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/condiment
 6. 烧开后转小火不断搅拌直至果酱呈粘稠状关火
 7. 待草莓酱冷却后装入准备好的密封罐中
 
-![洗好的草莓](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/condiment/%E8%8D%89%E8%8E%93%E9%85%B1/./%E6%B4%97%E5%A5%BD%E7%9A%84%E8%8D%89%E8%8E%93.jpeg)
-![混合好的草莓](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/condiment/%E8%8D%89%E8%8E%93%E9%85%B1/./%E6%B7%B7%E5%90%88%E5%A5%BD%E7%9A%84%E8%8D%89%E8%8E%93.jpeg)
-![熬煮的草莓](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/condiment/%E8%8D%89%E8%8E%93%E9%85%B1/./%E7%86%AC%E7%85%AE%E7%9A%84%E8%8D%89%E8%8E%93.jpeg)
-![做好的草莓](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/condiment/%E8%8D%89%E8%8E%93%E9%85%B1/./%E5%81%9A%E5%A5%BD%E7%9A%84%E8%8D%89%E8%8E%93%E9%85%B1.png)
+![洗好的草莓](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/condiment/%E8%8D%89%E8%8E%93%E9%85%B1/./%E6%B4%97%E5%A5%BD%E7%9A%84%E8%8D%89%E8%8E%93.jpeg)
+![混合好的草莓](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/condiment/%E8%8D%89%E8%8E%93%E9%85%B1/./%E6%B7%B7%E5%90%88%E5%A5%BD%E7%9A%84%E8%8D%89%E8%8E%93.jpeg)
+![熬煮的草莓](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/condiment/%E8%8D%89%E8%8E%93%E9%85%B1/./%E7%86%AC%E7%85%AE%E7%9A%84%E8%8D%89%E8%8E%93.jpeg)
+![做好的草莓](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/condiment/%E8%8D%89%E8%8E%93%E9%85%B1/./%E5%81%9A%E5%A5%BD%E7%9A%84%E8%8D%89%E8%8E%93%E9%85%B1.png)
 
 ## 火候要点
 

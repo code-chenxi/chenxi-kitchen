@@ -40,7 +40,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 8. 加入适 300g 清水（水量没过娃娃菜即可）, 放入娃娃菜, 金针菇, 午餐肉
 9. 加入调味料蚝油、糖、盐、味精烧开。
 10. 煮 3 分钟, 煮开后开始装盘, 盛出娃娃菜后皮蛋放在上面把汤汁浇上去就可以了
-11. ![上汤娃娃菜](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E4%B8%8A%E6%B1%A4%E5%A8%83%E5%A8%83%E8%8F%9C/./%E4%B8%8A%E6%B1%A4%E5%A8%83%E5%A8%83%E8%8F%9C.png)
+11. ![上汤娃娃菜](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E4%B8%8A%E6%B1%A4%E5%A8%83%E5%A8%83%E8%8F%9C/./%E4%B8%8A%E6%B1%A4%E5%A8%83%E5%A8%83%E8%8F%9C.png)
 
     拍照技术有限, 味道还是很不错的
 

@@ -33,11 +33,11 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E5%
 5. 倒入开水 300ml ，调中火再煮 3-5 分钟
 6. 倒入水淀粉，适当搅拌锅中汤汁后，加入 3g 盐、3 g ，最后撒上葱花出锅
 
-![勾芡香菇汤-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E5%8B%BE%E8%8A%A1%E9%A6%99%E8%8F%87%E6%B1%A4/./1.jpeg)
+![勾芡香菇汤-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E5%8B%BE%E8%8A%A1%E9%A6%99%E8%8F%87%E6%B1%A4/./1.jpeg)
 
-![勾芡香菇汤-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E5%8B%BE%E8%8A%A1%E9%A6%99%E8%8F%87%E6%B1%A4/./2.jpeg)
+![勾芡香菇汤-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E5%8B%BE%E8%8A%A1%E9%A6%99%E8%8F%87%E6%B1%A4/./2.jpeg)
 
-![勾芡香菇汤-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E5%8B%BE%E8%8A%A1%E9%A6%99%E8%8F%87%E6%B1%A4/./3.jpeg)
+![勾芡香菇汤-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E5%8B%BE%E8%8A%A1%E9%A6%99%E8%8F%87%E6%B1%A4/./3.jpeg)
 
 ## 火候要点
 

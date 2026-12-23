@@ -68,7 +68,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 ### 虾滑 fork 版本
 
-![虾滑青椒酿](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E9%9D%92%E6%A4%92%E9%85%BF/./%E8%99%BE%E6%BB%91%E9%9D%92%E6%A4%92%E9%85%BF.jpeg)
+![虾滑青椒酿](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E9%9D%92%E6%A4%92%E9%85%BF/./%E8%99%BE%E6%BB%91%E9%9D%92%E6%A4%92%E9%85%BF.jpeg)
 
 虾滑酿青椒在广西也很常见，属于正统吃法，非邪修~
 

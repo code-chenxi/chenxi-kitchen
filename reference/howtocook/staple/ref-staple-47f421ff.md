@@ -39,8 +39,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 - 意大利面分为很多不同的粗细，煮面条之前请注意意面盒子上标注的时间
 - 意大利面酱并不是番茄酱，平常用的番茄酱准确是叫番茄沙司，而意大利面酱虽然和番茄沙司都是调味过的番茄酱，但加的调味料不同
 
-![不同种类的意面](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/./spaghetti.jpg)
-![意大利面酱](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/./sauce.jpg)
+![不同种类的意面](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/./spaghetti.jpg)
+![意大利面酱](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/./sauce.jpg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

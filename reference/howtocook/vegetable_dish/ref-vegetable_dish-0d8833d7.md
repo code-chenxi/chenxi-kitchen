@@ -29,7 +29,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 2. 起锅烧油，倒入鸡蛋，一面煎炸 30-45 S ，翻面继续翻炒，反复 2-3 分钟 后散上料酒出锅
 3. 鸡蛋装盘，散上葱花
 
-![洋葱炒鸡蛋-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E6%B4%8B%E8%91%B1%E7%82%92%E9%B8%A1%E8%9B%8B/./1.jpeg)
+![洋葱炒鸡蛋-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E6%B4%8B%E8%91%B1%E7%82%92%E9%B8%A1%E8%9B%8B/./1.jpeg)
 
 ## 火候要点
 

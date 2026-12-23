@@ -612,3 +612,10 @@ html[data-theme='dark'] .timer-btn:hover, html[data-theme='dark'] .timer-btn.run
 .cook-log a { color: var(--accent-strong); text-decoration: none; font-weight: 600; }
 .cook-log .dim, .dim { color: var(--muted); font-size: 13px; }
 @media (max-width: 720px) { .ref-sort { order: 3; width: 100%; overflow-x: auto; } }
+
+.badge.ref-badge.cover-badge { position: absolute; }
+.img-placeholder {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 120px; width: 100%; border: 1px dashed var(--border);
+  border-radius: var(--radius); color: var(--muted); background: var(--surface-2); font-size: 13px;
+}

@@ -38,7 +38,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 10. 放入之前炒好的鸡蛋，翻炒约 15 秒
 11. 出锅摆盘
 
-![包菜炒鸡蛋粉丝-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E5%8C%85%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B%E7%B2%89%E4%B8%9D/./1.jpg)
+![包菜炒鸡蛋粉丝-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E5%8C%85%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B%E7%B2%89%E4%B8%9D/./1.jpg)
 
 ## 火候要点
 

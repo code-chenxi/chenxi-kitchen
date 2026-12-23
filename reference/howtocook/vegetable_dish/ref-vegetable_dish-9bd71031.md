@@ -34,7 +34,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 5. 接着不需使用筷子，而是使用铲子快速翻炒已软化的空心菜 15 - 20 秒，使之受热更均匀，撒入盐 2 g ，白糖 3 g，生抽 8 ml。
 6. 继续大火翻炒 10 秒，即可出锅。
 
-![蒜蓉空心菜-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C/./1.JPG)
+![蒜蓉空心菜-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C/./1.JPG)
 
 ## 火候要点
 

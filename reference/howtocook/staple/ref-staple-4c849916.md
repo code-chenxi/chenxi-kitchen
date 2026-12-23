@@ -36,15 +36,15 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 
 酵头是预发酵的产物，通过预发酵，不仅可以提升成功率，而且更长的发酵时间会让面包的风味更好。如果有条件，酵头应该发酵 4 天以达到最佳风味。但对新手来说， 30 分钟的发酵的酵头所呈现的成品就已经很可观了。接下来制作酵头。
 
-![发酵前酵头的理想状态](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-1%E9%85%B5%E5%A4%B41.jpg)
+![发酵前酵头的理想状态](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-1%E9%85%B5%E5%A4%B41.jpg)
 
 1. 首先，将酵母和 ***30℃ 的温水*** 用刮刀或厨具混合均匀，静置 5 分钟。之后与面粉混合，搅拌均匀。此时的酵头应该是**特别粘稠**的面糊。
 
-![用布盖上酵头](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-2%E9%85%B5%E5%A4%B42.jpg)
+![用布盖上酵头](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-2%E9%85%B5%E5%A4%B42.jpg)
 
 2. 用布盖上面糊，将面糊放置到**温暖的地方**进行发酵，时长为 45 ~ 60 分钟。
 
-![酵头的最终形态](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-3%E9%85%B5%E5%A4%B43.jpg)
+![酵头的最终形态](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-3%E9%85%B5%E5%A4%B43.jpg)
 
 3. 最终的面糊应该是表面有很多气泡的且体积明显增大。
 
@@ -69,7 +69,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 
 有了酵头，那就成功一半了！
 
-![此时的面团](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-4%E6%AD%A4%E6%97%B6%E7%9A%84%E9%9D%A2%E5%9B%A2.jpg)
+![此时的面团](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-4%E6%AD%A4%E6%97%B6%E7%9A%84%E9%9D%A2%E5%9B%A2.jpg)
 
 1.将剩下的原料全部与酵头用刮刀混合、搅拌。在搅拌时一定要刮壁，使其充分混合。在形成面团且没有干粉时，用干净的干燥的一只手按压面团，另一只手扶住容器，使其形成一个大的面团，然后倒在面板或硅胶垫上操作
 
@@ -83,7 +83,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 >
 >如果的面团成型但却比较硬，那么说明水分过少。这时可以在表面用湿润的手或者喷壶在表面均匀覆盖上水并盖上湿布静置发酵 20 分钟，如此往复。
 
-![转移到容器内](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-5%E8%BD%AC%E7%A7%BB%E5%88%B0%E5%AE%B9%E5%99%A8%E5%86%85.jpg)
+![转移到容器内](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-5%E8%BD%AC%E7%A7%BB%E5%88%B0%E5%AE%B9%E5%99%A8%E5%86%85.jpg)
 
 3.使用喷壶将至少是当前面团三倍大的容器内喷上一层植物油（也可用手涂抹均匀），将面团放入并盖上布，发酵 1 小时。
 
@@ -109,7 +109,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 10.在面包上用剪子或者刀划开几条缝作为面包的花纹。
 11.用刷子刷上蛋液。（可选）
 
-![基础牛奶面包-预览图-9](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-6%E6%88%90%E5%93%81%E9%9D%A2%E5%8C%85.jpg)
+![基础牛奶面包-预览图-9](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./4-6%E6%88%90%E5%93%81%E9%9D%A2%E5%8C%85.jpg)
 
 11.放入烤箱，上下火 180℃ 烤制 30 分钟，然后调 165 ℃ 再烤 10 分钟。
 
@@ -144,7 +144,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 
 3. 推荐食用方式
 
-![基础牛奶面包-预览图-10](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./5-1%E6%88%90%E5%93%81.jpg)
+![基础牛奶面包-预览图-10](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%9F%BA%E7%A1%80%E7%89%9B%E5%A5%B6%E9%9D%A2%E5%8C%85/./5-1%E6%88%90%E5%93%81.jpg)
 
 a. 取一大块面包，上下一分为二。放入锅中小火加热（一般不需要加油，但如果希望脆皮可在面包表面涂抹黄油后再煎烤） 1 ~ 2 分钟。
 b. 锅中用喷壶喷 3 ~ 4 泵油，大火烧至锅中微微冒烟，转最小火。

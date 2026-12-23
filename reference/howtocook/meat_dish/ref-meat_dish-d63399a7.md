@@ -40,7 +40,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 **另：此做法可以吃面，买粗面剂子，将粗面剂子压扁，然后用手拉成宽面，一定要是宽面，下好后可以放入到大盘鸡中，与汤汁搅拌味道极佳！**
 
-![大盘鸡皮带面](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%96%B0%E7%96%86%E5%A4%A7%E7%9B%98%E9%B8%A1/./%E5%A4%A7%E7%9B%98%E9%B8%A1%E7%9A%AE%E5%B8%A6%E9%9D%A2.jpeg)
+![大盘鸡皮带面](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%96%B0%E7%96%86%E5%A4%A7%E7%9B%98%E9%B8%A1/./%E5%A4%A7%E7%9B%98%E9%B8%A1%E7%9A%AE%E5%B8%A6%E9%9D%A2.jpeg)
 
 ## 火候要点
 

@@ -30,20 +30,20 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 1. 全部螺丝椒切成段状，备用
 2. 全部番茄打成番茄蓉，备用
-![番茄蓉](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E7%95%AA%E8%8C%84%E8%93%89.png)
+![番茄蓉](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E7%95%AA%E8%8C%84%E8%93%89.png)
 3. 牛肉切成 2cm 的小块，洗净备用
-![牛肉](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E7%89%9B%E8%82%89.png)
+![牛肉](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E7%89%9B%E8%82%89.png)
 4. 炒锅中倒入一层油（用来防止番茄蓉沸腾蒸发）
-![油](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E6%B2%B9.png)
+![油](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E6%B2%B9.png)
 5. 倒入番茄蓉，持续搅拌 2-3 分钟，等待它越变越红
-![倒入番茄蓉](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E5%80%92%E5%85%A5%E7%95%AA%E8%8C%84%E8%93%89.png)
-![红](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E7%BA%A2.png)
+![倒入番茄蓉](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E5%80%92%E5%85%A5%E7%95%AA%E8%8C%84%E8%93%89.png)
+![红](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E7%BA%A2.png)
 6. 加入 5g 蒜粉，5g 姜粉和 1 包 50g 的 Masala 粉，搅拌均匀
 7. 加入牛肉和螺丝椒段，搅拌均匀
 8. 加入 1 盒酸奶（为了让整个酱汁变得粘稠），搅拌均匀
 9. 将整锅材料转移到电饭煲/电炖锅，并加入 250 ml 的水，开启炖肉/慢炖档，设定时间 2-3 个小时
 10. 等待完成，开锅检查牛肉软糯，就可以吃了
-![巴基斯坦牛肉咖喱成品](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1.png)
+![巴基斯坦牛肉咖喱成品](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1/./%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A6%E7%89%9B%E8%82%89%E5%92%96%E5%96%B1.png)
 
 ## 火候要点
 

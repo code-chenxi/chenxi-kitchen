@@ -41,7 +41,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 
-![虎皮青椒](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92/./%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92.jpg)
+![虎皮青椒](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92/./%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92.jpg)
 
 ---
 

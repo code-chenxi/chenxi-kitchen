@@ -48,7 +48,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 
-![椒盐玉米](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E6%A4%92%E7%9B%90%E7%8E%89%E7%B1%B3/./%E6%A4%92%E7%9B%90%E7%8E%89%E7%B1%B3.jpeg)
+![椒盐玉米](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E6%A4%92%E7%9B%90%E7%8E%89%E7%B1%B3/./%E6%A4%92%E7%9B%90%E7%8E%89%E7%B1%B3.jpeg)
 
 ---
 

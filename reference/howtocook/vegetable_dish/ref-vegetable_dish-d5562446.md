@@ -38,8 +38,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 7. 加入鸡精、料酒、香葱翻炒后 30 S， 取出冬瓜到大碗中
 8. 锅中剩余汤汁保留，倒入水淀粉，煮开后汤汁浇灌在冬瓜表面
 
-![红烧冬瓜-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C/./1.jpeg)
-![红烧冬瓜-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C/./2.jpeg)
+![红烧冬瓜-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C/./1.jpeg)
+![红烧冬瓜-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C/./2.jpeg)
 
 ## 火候要点
 

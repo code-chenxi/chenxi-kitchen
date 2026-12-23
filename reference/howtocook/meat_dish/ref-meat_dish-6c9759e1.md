@@ -42,7 +42,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 ### 处理田螺
 
-![田螺](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E7%94%B0%E8%9E%BA%E9%85%BF/./%E7%94%B0%E8%9E%BA.png)
+![田螺](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E7%94%B0%E8%9E%BA%E9%85%BF/./%E7%94%B0%E8%9E%BA.png)
 
 1. 用刷子将田螺外壳刷洗干净（这一步可以时间久一些）
 2. 用老虎钳或菜刀剪去田螺尾部（约剪掉 1/3 到一半）
@@ -56,8 +56,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 2. 猪肉剁成肉末
 3. 薄荷叶、紫苏叶切碎，姜切末，葱切葱花
 
-![紫苏叶](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E7%94%B0%E8%9E%BA%E9%85%BF/./%E7%B4%AB%E8%8B%8F%E5%8F%B6.png)
-![薄荷叶](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E7%94%B0%E8%9E%BA%E9%85%BF/./%E8%96%84%E8%8D%B7%E5%8F%B6.png)
+![紫苏叶](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E7%94%B0%E8%9E%BA%E9%85%BF/./%E7%B4%AB%E8%8B%8F%E5%8F%B6.png)
+![薄荷叶](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E7%94%B0%E8%9E%BA%E9%85%BF/./%E8%96%84%E8%8D%B7%E5%8F%B6.png)
 
 4. 将螺肉碎、猪肉末、薄荷碎、紫苏碎、姜末、葱花放入碗中
 5. 加入三花酒 15ml、生抽 15ml、食盐 3g

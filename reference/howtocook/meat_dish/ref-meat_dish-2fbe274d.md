@@ -76,10 +76,10 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 - 卤水可另取一部分做牛肉面，作为白水面条的汤底，再加上自己喜欢的蔬菜，味道极佳。
 
-![牛肉面](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%8D%A4%E8%8F%9C/./%E7%89%9B%E8%82%89%E9%9D%A2.jpeg)
+![牛肉面](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%8D%A4%E8%8F%9C/./%E7%89%9B%E8%82%89%E9%9D%A2.jpeg)
 
 卤水：
-![卤水](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%8D%A4%E8%8F%9C/./%E5%8D%A4%E6%B0%B4.jpeg)
+![卤水](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%8D%A4%E8%8F%9C/./%E5%8D%A4%E6%B0%B4.jpeg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

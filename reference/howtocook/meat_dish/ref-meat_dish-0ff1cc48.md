@@ -34,7 +34,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 1. 带皮五花肉切成 $0.7cm（长）\times 0.7cm（宽） \times 2.5cm（高）$ 的细长条
 
-![肉条示例](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%8F%B0%E5%BC%8F%E5%8D%A4%E8%82%89%E9%A5%AD/./1.jpg)
+![肉条示例](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%8F%B0%E5%BC%8F%E5%8D%A4%E8%82%89%E9%A5%AD/./1.jpg)
 
 2. 红葱头、大蒜切末备用
 3. 鸡蛋煮熟剥壳，并用刀划破蛋白（便于入味），备用。

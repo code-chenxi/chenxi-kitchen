@@ -40,7 +40,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 
 5. 虾出锅，用干净的盘子装好。
 
-![白灼虾](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E7%99%BD%E7%81%BC%E8%99%BE/./%E7%99%BD%E7%81%BC%E8%99%BE.webp)
+![白灼虾](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E7%99%BD%E7%81%BC%E8%99%BE/./%E7%99%BD%E7%81%BC%E8%99%BE.webp)
 
 ## 火候要点
 

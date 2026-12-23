@@ -53,7 +53,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/drink/%E6
 
 ### 成品
 
-![海边落日](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/drink/%E6%B5%B7%E8%BE%B9%E8%90%BD%E6%97%A5/./%E6%B5%B7%E8%BE%B9%E8%90%BD%E6%97%A5.jpg)
+![海边落日](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/drink/%E6%B5%B7%E8%BE%B9%E8%90%BD%E6%97%A5/./%E6%B5%B7%E8%BE%B9%E8%90%BD%E6%97%A5.jpg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

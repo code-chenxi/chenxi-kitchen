@@ -34,11 +34,11 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E6%
 4. 待鱼全部煎好之后，倒入开水、5ml 料酒、姜片，小火转至大火，盖上锅盖、大火煮 10 分钟（水要稍微多一些，后面会蒸发掉一些）
 5. 见汤变白后倒入准备好的豆腐，调中火再煮 5 分钟，加入 10g 盐、3g 胡椒粉调味，最后撒上葱花出锅
 
-![昂刺鱼豆腐汤-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/./%E6%B2%99%E5%85%89%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4.jpg)
+![昂刺鱼豆腐汤-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/./%E6%B2%99%E5%85%89%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4.jpg)
 
-![昂刺鱼豆腐汤-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/./%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A401.jpg)
+![昂刺鱼豆腐汤-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/./%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A401.jpg)
 
-![昂刺鱼豆腐汤-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/./%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A402.jpg)
+![昂刺鱼豆腐汤-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/./%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A402.jpg)
 
 ## 火候要点
 

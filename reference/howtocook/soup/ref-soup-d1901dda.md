@@ -33,7 +33,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E8%
   注意：高压锅 30 分钟，瓦罐需在水烧开后转小火慢炖 40-60 分钟
 4. 时间到了，盛到碗中，加入 3~5g 盐 即可
 
-![菌菇炖乳鸽-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E8%8F%8C%E8%8F%87%E7%82%96%E4%B9%B3%E9%B8%BD/./%E8%8F%8C%E8%8F%87%E7%82%96%E4%B9%B3%E9%B8%BD.jpg)
+![菌菇炖乳鸽-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E8%8F%8C%E8%8F%87%E7%82%96%E4%B9%B3%E9%B8%BD/./%E8%8F%8C%E8%8F%87%E7%82%96%E4%B9%B3%E9%B8%BD.jpg)
 
 ## 火候要点
 

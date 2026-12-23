@@ -27,7 +27,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E6%
 2. 水烧开后，在沸腾状态下快速倒入盛有鸡蛋的碗中。
 3. 放入白糖。
 
-![朱雀汤-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E6%9C%B1%E9%9B%80%E6%B1%A4/./%E6%9C%B1%E9%9B%80%E6%B1%A4.jpg)
+![朱雀汤-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E6%9C%B1%E9%9B%80%E6%B1%A4/./%E6%9C%B1%E9%9B%80%E6%B1%A4.jpg)
 
 ## 火候要点
 

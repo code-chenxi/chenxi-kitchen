@@ -29,9 +29,9 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 2. 起锅烧油，倒入莴笋叶浆汁，均匀平铺在锅面上
 3. 第一面炸 120 S 后，翻面再炸 60 S 后出锅
 
-![莴笋叶煎饼-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC/./1.jpeg)
-![莴笋叶煎饼-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC/./2.jpeg)
-![莴笋叶煎饼-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC/./3.jpeg)
+![莴笋叶煎饼-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC/./1.jpeg)
+![莴笋叶煎饼-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC/./2.jpeg)
+![莴笋叶煎饼-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC/./3.jpeg)
 
 ## 火候要点
 

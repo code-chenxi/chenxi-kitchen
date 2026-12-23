@@ -50,10 +50,10 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 下面贴出重要步骤以供参考：
 
-![step①：准备米粉.jpg](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/./step%E2%91%A0%EF%BC%9A%E5%87%86%E5%A4%87%E7%B1%B3%E7%B2%89.jpg)
-![step②：煸炒鸭子.jpg](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/./step%E2%91%A1%EF%BC%9A%E7%85%B8%E7%82%92%E9%B8%AD%E5%AD%90.jpg)
-![step③：米粉裹鸭.jpg](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/./step%E2%91%A2%EF%BC%9A%E7%B1%B3%E7%B2%89%E8%A3%B9%E9%B8%AD.jpg)
-![step④：高压锅蒸煮.jpg](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/./step%E2%91%A3%EF%BC%9A%E9%AB%98%E5%8E%8B%E9%94%85%E8%92%B8%E7%85%AE.jpg)
+![step①：准备米粉.jpg](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/./step%E2%91%A0%EF%BC%9A%E5%87%86%E5%A4%87%E7%B1%B3%E7%B2%89.jpg)
+![step②：煸炒鸭子.jpg](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/./step%E2%91%A1%EF%BC%9A%E7%85%B8%E7%82%92%E9%B8%AD%E5%AD%90.jpg)
+![step③：米粉裹鸭.jpg](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/./step%E2%91%A2%EF%BC%9A%E7%B1%B3%E7%B2%89%E8%A3%B9%E9%B8%AD.jpg)
+![step④：高压锅蒸煮.jpg](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/./step%E2%91%A3%EF%BC%9A%E9%AB%98%E5%8E%8B%E9%94%85%E8%92%B8%E7%85%AE.jpg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

@@ -32,10 +32,10 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 5. 重新倒入土豆，翻炒 30 S 后 出锅
 6. 土豆盛盘，散上芝麻
 
-![拔丝土豆-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/./1.jpeg)
-![拔丝土豆-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/./2.jpeg)
-![拔丝土豆-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/./3.jpeg)
-![拔丝土豆-预览图-4](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/./4.jpeg)
+![拔丝土豆-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/./1.jpeg)
+![拔丝土豆-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/./2.jpeg)
+![拔丝土豆-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/./3.jpeg)
+![拔丝土豆-预览图-4](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/./4.jpeg)
 
 ## 火候要点
 
