@@ -74,7 +74,36 @@ function parseSteps(body) {
   return steps.map((s) => ({
     ...s,
     html: marked.parseInline(s.text),
+    timers: parseTimers(s.text),
   }))
+}
+
+// 步骤里的时长 -> 计时器（区间取上限，到点提醒看火候）
+function parseTimers(text) {
+  const out = []
+  const re = /(\d+(?:\.\d+)?)\s*(?:[–—-]\s*(\d+(?:\.\d+)?))?\s*(分钟|秒)/g
+  let m
+  while ((m = re.exec(text))) {
+    const n = parseFloat(m[2] || m[1])
+    out.push({ label: m[0].replace(/\s+/g, ''), seconds: Math.round(m[3] === '分钟' ? n * 60 : n) })
+  }
+  return out
+}
+
+// 食材一节 -> 分组清单（做菜模式勾选备料）
+function parseIngredients(body) {
+  const m = body.match(/##\s*食材\s*\n([\s\S]*?)(?=\n##\s|$)/)
+  if (!m) return []
+  const groups = []
+  let cur = { name: '', items: [] }
+  groups.push(cur)
+  for (const line of m[1].split('\n')) {
+    const g = line.match(/^\*\*(.+)\*\*\s*$/)
+    const item = line.match(/^[-*]\s+(.*)$/)
+    if (g) { cur = { name: g[1], items: [] }; groups.push(cur) }
+    else if (item) cur.items.push(item[1].trim())
+  }
+  return groups.filter((g) => g.items.length)
 }
 
 function buildRecipe(path, raw) {
@@ -104,6 +133,7 @@ function buildRecipe(path, raw) {
     cover: images[0]?.src || null,
     images,
     steps: parseSteps(content),
+    ingredients: parseIngredients(content),
     body: content,
     placeholder: false,
   }
@@ -131,6 +161,7 @@ const PLACEHOLDERS = [
     cover: null,
     images: [],
     steps: [],
+    ingredients: [],
     body: '',
     placeholder: true,
   },
@@ -188,4 +219,25 @@ export function tocOf(recipe) {
     text: m[1].trim(),
     id: sectionId(m[1]),
   }))
+}
+
+export function renderSegments(recipe, omitSections = []) {
+  let md = recipe.body
+  for (const name of omitSections) {
+    md = md.replace(
+      new RegExp(`##\\s*${name}\\s*\\n[\\s\\S]*?(?=\\n##\\s|$)`),
+      `\n<!--SECTION:${name}-->\n`,
+    )
+  }
+  md = md.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => `![${alt}](${assetUrl(src)})`)
+  const renderer = new marked.Renderer()
+  renderer.heading = ({ tokens, depth }) => {
+    const text = tokens.map((t) => t.raw || '').join('')
+    const inner = marked.parseInline(text)
+    return depth === 2 ? `<h2 id="${sectionId(text)}">${inner}</h2>\n` : `<h${depth}>${inner}</h${depth}>\n`
+  }
+  const html = marked.parse(md, { renderer })
+  return html.split(/<!--SECTION:(.+?)-->/).map((part, i) =>
+    i % 2 === 1 ? { type: 'section', name: part } : { type: 'html', html: part },
+  ).filter((seg) => seg.type === 'section' || seg.html.trim())
 }
