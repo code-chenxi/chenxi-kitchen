@@ -341,6 +341,13 @@ const refQuery = ref('')
 const refCategory = ref('全部')
 const refAvoid = ref(false)
 const refPage = ref(1)
+const refSort = ref('default')
+const REF_SORTS = [['default', '默认'], ['easy', '难度低优先'], ['cal', '卡路里低优先']]
+function drawReference() {
+  const pool = refFiltered.value
+  if (!pool.length) { showToast('当前条件下没有可抽的参考菜'); return }
+  openRef(pool[Math.floor(Math.random() * pool.length)])
+}
 const REF_PAGE_SIZE = 24
 const BANNED = ['冬瓜', '菠菜', '青菜', '油麦菜', '生菜', '空心菜', '韭菜', '芹菜', '茼蒿', '苋菜', '芥蓝', '菜心', '娃娃菜', '小白菜', '大白菜', '上海青', '绿叶菜']
 const refCategories = computed(() => {
@@ -352,17 +359,21 @@ const refCategories = computed(() => {
 const refFiltered = computed(() => {
   if (!refIndex.value) return []
   const q = refQuery.value.trim().toLowerCase()
-  return refIndex.value.recipes.filter((r) =>
+  const list = refIndex.value.recipes.filter((r) =>
     (refCategory.value === '全部' || r.categoryLabel === refCategory.value) &&
     (!q || r.search.includes(q)) &&
     (!refAvoid.value || !BANNED.some((b) => r.search.includes(b))),
   )
+  const diffRank = { '简单': 0, '中等': 1, '费功夫': 2 }
+  if (refSort.value === 'easy') list.sort((a, b) => (diffRank[a.difficulty] ?? 3) - (diffRank[b.difficulty] ?? 3))
+  if (refSort.value === 'cal') list.sort((a, b) => (parseFloat(a.calories) || 1e9) - (parseFloat(b.calories) || 1e9))
+  return list
 })
 const refPageCount = computed(() => Math.max(1, Math.ceil(refFiltered.value.length / REF_PAGE_SIZE)))
 const refPaged = computed(() =>
   refFiltered.value.slice((refPage.value - 1) * REF_PAGE_SIZE, refPage.value * REF_PAGE_SIZE),
 )
-watch([refQuery, refCategory, refAvoid], () => (refPage.value = 1))
+watch([refQuery, refCategory, refAvoid, refSort], () => (refPage.value = 1))
 async function loadRefIndex() {
   if (refIndex.value || refLoading.value) return
   refLoading.value = true
@@ -405,7 +416,16 @@ function onArticleClick(e) {
   if (e.target.tagName === 'IMG') lightbox.value = { src: e.target.src, alt: e.target.alt }
 }
 function onKey(e) {
-  if (e.key === 'Escape') { lightbox.value = null; sortOpen.value = false }
+  if (e.key === 'Escape') {
+    lightbox.value = null; sortOpen.value = false
+    if (document.activeElement?.classList?.contains('search-input')) {
+      query.value = ''; refQuery.value = ''
+    }
+  }
+  if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
+    const input = document.querySelector('.search-input')
+    if (input) { e.preventDefault(); input.focus() }
+  }
 }
 onMounted(() => window.addEventListener('keydown', onKey))
 onUnmounted(() => window.removeEventListener('keydown', onKey))
@@ -520,7 +540,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         <div class="toolbar-main">
           <div class="search">
             <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input v-model="query" type="search" placeholder="搜菜名、标签、食材…" aria-label="搜索菜谱" />
+            <input v-model="query" type="search" class="search-input" placeholder="搜菜名、标签、食材…（按 / 搜索）" aria-label="搜索菜谱" />
             <button v-if="query" class="clear" aria-label="清空搜索" @click="query = ''">✕</button>
           </div>
           <button class="btn draw-btn" @click="drawDish">🎲 今天吃什么</button>
@@ -795,9 +815,17 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
         <div class="toolbar-main">
           <div class="search">
             <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input v-model="refQuery" type="search" placeholder="搜菜名、食材…" aria-label="搜索参考菜谱" />
+            <input v-model="refQuery" type="search" class="search-input" placeholder="搜菜名、食材…（按 / 搜索）" aria-label="搜索参考菜谱" />
             <button v-if="refQuery" class="clear" aria-label="清空搜索" @click="refQuery = ''">✕</button>
           </div>
+          <div class="chips ref-sort" role="group" aria-label="参考排序">
+            <button
+              v-for="[key, label] in REF_SORTS" :key="key"
+              class="chip small" :class="{ active: refSort === key }" :aria-pressed="refSort === key"
+              @click="refSort = key"
+            >{{ label }}</button>
+          </div>
+          <button class="btn" @click="drawReference">🎲 随机一道</button>
           <label class="avoid-toggle">
             <input type="checkbox" v-model="refAvoid" />
             <span>避开我的忌口</span>
@@ -936,6 +964,15 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           <p>咸甜口的下饭菜，照烧这类</p>
         </div>
       </section>
+      <h2 class="taste-sub">本机做菜记录</h2>
+      <div v-if="cookLog.length" class="cook-log">
+        <p v-for="(e, i) in cookLog.slice(0, 10)" :key="i">
+          <span>{{ e.date }}</span>
+          <a :href="`#/recipe/${e.slug}`">{{ e.title }}</a>
+        </p>
+        <p class="dim">只存在这台设备的浏览器里；仓库里的实测次数才是准数，做完记得回仓库更新。</p>
+      </div>
+      <p v-else class="dim">还没有本地记录。做菜模式全部勾完后可以记一次。</p>
       <h2 class="taste-sub">洗碗难度三档</h2>
       <div class="cleanup-scale">
         <div class="scale-row"><span class="scale-name good">好洗</span><div class="scale-bar"><i style="width:22%"></i></div><p>油少、锅好刷，日常菜的标准</p></div>
