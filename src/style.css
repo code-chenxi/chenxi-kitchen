@@ -646,7 +646,7 @@ input[type='checkbox'] { accent-color: var(--accent); }
   padding: 1px 7px; background: var(--surface-2);
 }
 .sort-caret { vertical-align: -2px; }
-.chip.zero { opacity: 0.55; }
+.chip.zero { border-style: dashed; }
 @keyframes fade-up-soft { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .card { animation: fade-up-soft 0.25s both; height: 100%; }
 .grid { align-items: stretch; }
