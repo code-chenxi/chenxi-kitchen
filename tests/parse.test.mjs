@@ -1,0 +1,67 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import {
+  parseFrontmatter, firstParagraph, parseTimers,
+  parseIngredients, sectionId, scaleIngredient,
+} from '../src/lib/parse.js'
+
+test('frontmatter: tags 数组、空值、行尾注释', () => {
+  const { meta, body } = parseFrontmatter(
+    '---\ntitle: 测试菜\ntags: [鸡肉, 下饭菜]\nrating: \ntime: 约30分钟 # 含腌制\n---\n# 测试菜\n正文',
+  )
+  assert.equal(meta.title, '测试菜')
+  assert.deepEqual(meta.tags, ['鸡肉', '下饭菜'])
+  assert.equal(meta.rating, '')
+  assert.equal(meta.time, '约30分钟')
+  assert.ok(body.includes('正文'))
+})
+
+test('frontmatter: 无 frontmatter 时原样返回', () => {
+  const { meta, body } = parseFrontmatter('# 标题\n正文')
+  assert.deepEqual(meta, {})
+  assert.ok(body.startsWith('# 标题'))
+})
+
+test('真实配方 frontmatter 可解析', () => {
+  for (const f of ['teriyaki-onion-chicken-thigh', 'oil-blasted-shrimp', 'garlic-chicken-wings']) {
+    const raw = readFileSync(new URL(`../recipes/${f}.md`, import.meta.url), 'utf8')
+    const { meta } = parseFrontmatter(raw)
+    assert.ok(meta.title, f)
+    assert.equal(meta.slug, f)
+    assert.ok(Array.isArray(meta.tags) && meta.tags.length)
+  }
+})
+
+test('计时器: 区间取上限、秒与分钟', () => {
+  assert.deepEqual(parseTimers('中火煎 4–5分钟，静置 3分钟'), [
+    { label: '4–5分钟', seconds: 300 },
+    { label: '3分钟', seconds: 180 },
+  ])
+  assert.deepEqual(parseTimers('焯水 30秒'), [{ label: '30秒', seconds: 30 }])
+  assert.deepEqual(parseTimers('没有时长'), [])
+})
+
+test('食材分组解析', () => {
+  const body = '## 食材\n\n**主料**\n- 鸡腿 2块\n- 洋葱 1个\n\n**照烧汁**\n- 生抽 3.5勺\n\n## 步骤\n1. 煎'
+  const groups = parseIngredients(body)
+  assert.equal(groups.length, 2)
+  assert.equal(groups[0].name, '主料')
+  assert.deepEqual(groups[0].items, ['鸡腿 2块', '洋葱 1个'])
+  assert.deepEqual(groups[1].items, ['生抽 3.5勺'])
+})
+
+test('份量换算: 只缩放第一个数字，少许不动', () => {
+  assert.equal(scaleIngredient('生抽 3.5勺', 2), '生抽 7勺')
+  assert.equal(scaleIngredient('鲜虾约500g（带壳）', 0.5), '鲜虾约250g（带壳）')
+  assert.equal(scaleIngredient('盐 少许', 2), '盐 少许')
+  assert.equal(scaleIngredient('鸡腿 2块', 1), '鸡腿 2块')
+})
+
+test('章节锚点与摘要清理', () => {
+  assert.equal(sectionId('食材'), 'sec-ingredients')
+  assert.equal(sectionId('火候要点'), 'sec-tips')
+  assert.equal(sectionId('其他'), 'sec-其他')
+  const body = '# 菜名\n\n> 引用\n\n**好吃**的一道菜。2026-12-22 记录。\n\n## 食材'
+  assert.equal(firstParagraph(body), '好吃的一道菜。')
+})
