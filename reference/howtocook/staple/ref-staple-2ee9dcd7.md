@@ -25,7 +25,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 - 香醋 5ml
 - 青菜 50g
 - 豆芽 50g（选配）
-- 鲜面条（扯面尤佳）![扯面](./chemian.png)
+- 鲜面条（扯面尤佳）![扯面](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E9%99%95%E8%A5%BF%E6%B2%B9%E6%B3%BC%E9%9D%A2/./chemian.png)
 - 锅
 
 ## 步骤

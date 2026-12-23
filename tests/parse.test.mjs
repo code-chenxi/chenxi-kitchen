@@ -65,3 +65,19 @@ test('章节锚点与摘要清理', () => {
   const body = '# 菜名\n\n> 引用\n\n**好吃**的一道菜。2026-12-22 记录。\n\n## 食材'
   assert.equal(firstParagraph(body), '好吃的一道菜。')
 })
+
+test('参考库质量守卫: 食材有列表、步骤有编号、无相对图片', async () => {
+  const { readdirSync, readFileSync: read } = await import('node:fs')
+  const root = new URL('../reference/howtocook/', import.meta.url)
+  const bad = []
+  for (const cat of readdirSync(root)) {
+    for (const f of readdirSync(new URL(`${cat}/`, root))) {
+      const t = read(new URL(`${cat}/${f}`, root), 'utf8')
+      const sec = (name) => t.match(new RegExp(`## ${name}\\n([\\s\\S]*?)(?=\\n## |\\n---|$)`))?.[1] || ''
+      if (!/^- /m.test(sec('食材'))) bad.push(`${f} 食材`)
+      if (!/^\d+\.\s/m.test(sec('步骤'))) bad.push(`${f} 步骤`)
+      if (/!\[[^\]]*\]\((?!https?:\/\/)/.test(t)) bad.push(`${f} 相对图片`)
+    }
+  }
+  assert.deepEqual(bad, [])
+})

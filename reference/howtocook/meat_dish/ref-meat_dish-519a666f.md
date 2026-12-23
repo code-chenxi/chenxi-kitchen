@@ -16,6 +16,14 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 每次制作前需要确定计划做几份。这里一份够 1~2 个人吃。 + 猪肉 250g + 青椒 3 个 + 蒜片 2 片 + 豆瓣酱 10g + 小米椒 1 个 + 白糖 5g + 酱油 15ml + 姜 2 片
 
+- 猪肉 250g
+- 青椒 3 个
+- 蒜片 2 片
+- 豆瓣酱 10g
+- 小米椒 1 个
+- 白糖 5g
+- 酱油 15ml
+- 姜 2 片
 
 ## 步骤
 

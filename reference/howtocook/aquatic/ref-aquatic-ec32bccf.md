@@ -23,7 +23,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 - 生抽 5g
 - 白糖 2g
 - 淀粉 2g
-- 泡发好的海参![海参](./海参.jpeg)
+- 泡发好的海参![海参](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E6%B5%B7%E5%8F%82.jpeg)
 
 ## 步骤
 
