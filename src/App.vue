@@ -583,7 +583,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
           @click="openRecipe(r)"
         >
           <div class="cover">
-            <img v-if="r.cover" :src="r.cover" :alt="r.title" loading="lazy" />
+            <img v-if="r.cover" :src="r.cover" :alt="r.title" loading="lazy" decoding="async" />
             <div v-else class="cover-fallback">
               <span class="ph-icon">🍽</span>
               <strong>{{ r.title }}</strong>
@@ -637,7 +637,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
       <div class="detail"><a class="back" href="#/">← 菜谱库</a></div>
       <article class="detail">
         <div v-if="current.cover" class="detail-cover" @click="lightbox = { src: current.cover, alt: current.title }">
-          <img :src="current.cover" :alt="current.title" />
+          <img :src="current.cover" :alt="current.title" fetchpriority="high" decoding="async" />
           <span class="badge" :class="current.status === '已实测' ? 'tested' : 'totry'">{{ current.status }}</span>
         </div>
         <div class="detail-title-row">
@@ -743,7 +743,7 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
                   <div v-if="st.images.length" class="step-images">
                     <img
                       v-for="img in st.images" :key="img.src"
-                      :src="img.src" :alt="img.alt" loading="lazy"
+                      :src="img.src" :alt="img.alt" loading="lazy" decoding="async"
                       @click="lightbox = img"
                     />
                   </div>
