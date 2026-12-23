@@ -29,7 +29,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 6. 关火，静置 5 分钟
 7. Enjoy :)
 
-![煮锅蒸米饭-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E7%B1%B3%E9%A5%AD/./rice_regularPot.jpeg)
+![煮锅蒸米饭-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E7%B1%B3%E9%A5%AD/./rice_regularPot.jpeg)
 
 ## 火候要点
 

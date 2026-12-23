@@ -102,7 +102,7 @@ function convert(file) {
   const calories = text.match(/预估卡路里[：:]\s*([\d.]+)\s*大卡/)?.[1] || ''
   const slug = `ref-${category}-${createHash('sha1').update(path).digest('hex').slice(0, 8)}`
   const sourceUrl = `https://github.com/${UPSTREAM}/blob/master/${path.split('/').map(encodeURIComponent).join('/')}`
-  const rawBase = `https://raw.githubusercontent.com/${UPSTREAM}/master/${path.split('/').slice(0, -1).map(encodeURIComponent).join('/')}/`
+  const rawBase = `https://cdn.jsdelivr.net/gh/${UPSTREAM}@master/${path.split('/').slice(0, -1).map(encodeURIComponent).join('/')}/`
 
   const sections = splitSections(text)
   const find = (...names) => sections.find((s) => names.some((n) => s.heading.includes(n)))
@@ -184,8 +184,9 @@ function convert(file) {
     '',
   ].join('\n')
 
+  const cover = body.match(/!\[[^\]]*\]\((https:\/\/cdn\.jsdelivr[^)]+)\)/)?.[1] || ''
   return {
-    slug, title, category, categoryLabel, difficulty, calories,
+    slug, title, category, categoryLabel, difficulty, calories, cover,
     stars, ingredients, body, markdown: fm + body, sourceUrl,
     excerpt: introShort.slice(0, 90),
     stepCount: (stepsMd.match(/^\d+\.\s/gm) || []).length,
@@ -216,7 +217,8 @@ for (const r of recipes) {
   mkdirSync(join(refDir, r.category), { recursive: true })
   writeFileSync(join(refDir, r.category, `${r.slug}.md`), r.markdown)
   let html = marked.parse(r.body.replace(/^#\s+.*\n/, ''))
-  html = html.replace(/<img /g, '<img loading="lazy" onerror="this.style.display=\'none\'" ')
+  html = html.replace(/<img src="https:\/\/cdn\.jsdelivr\.net\/gh\/Anduin2017\/HowToCook@master\/([^"]+)"/g,
+    (_, path) => `<img loading="lazy" decoding="async" data-fallback="https://raw.githubusercontent.com/Anduin2017/HowToCook/master/${path}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback}else{this.outerHTML='&lt;span class=&quot;img-placeholder&quot;&gt;图片暂时加载不出来&lt;/span&gt;'}" src="https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/${path}"`)
   writeFileSync(join(pubDir, 'details', `${r.slug}.json`), JSON.stringify({
     slug: r.slug, title: r.title, category: r.category, categoryLabel: r.categoryLabel,
     difficulty: r.difficulty, calories: r.calories, sourceUrl: r.sourceUrl, html,
@@ -224,6 +226,8 @@ for (const r of recipes) {
   index.push({
     slug: r.slug, title: r.title, category: r.category, categoryLabel: r.categoryLabel,
     difficulty: r.difficulty, calories: r.calories, excerpt: r.excerpt,
+    cover: r.cover,
+    coverFallback: r.cover.replace('https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/', 'https://raw.githubusercontent.com/Anduin2017/HowToCook/master/'),
     search: `${r.title} ${r.ingredients.join(' ')}`.toLowerCase(),
   })
 }

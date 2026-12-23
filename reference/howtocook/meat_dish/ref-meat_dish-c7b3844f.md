@@ -41,8 +41,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 3. 起锅，倒入 15 ml 油，倒入姜、蒜翻炒 30S，加入茭白继续翻炒 30 S
 4. 继续加入瘦肉翻炒 60 S，加入 20 ml 水，加入盐、鸡精后翻炒 60S 出锅
 
-![茭白炒肉-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8C%AD%E7%99%BD%E7%82%92%E8%82%89/./1.jpeg)
-![茭白炒肉-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8C%AD%E7%99%BD%E7%82%92%E8%82%89/./2.jpeg)
+![茭白炒肉-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8C%AD%E7%99%BD%E7%82%92%E8%82%89/./1.jpeg)
+![茭白炒肉-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8C%AD%E7%99%BD%E7%82%92%E8%82%89/./2.jpeg)
 
 ## 火候要点
 

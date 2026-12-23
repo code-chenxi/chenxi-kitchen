@@ -28,8 +28,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 3. 锅中倒入热水，将盘子放入锅中，大火蒸 3 分钟
 4. 烧热油，倒入虾盘中，倒入生抽
 
-![蒜蓉虾-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%92%9C%E8%93%89%E8%99%BE/./1.jpeg)
-![蒜蓉虾-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%92%9C%E8%93%89%E8%99%BE/./2.jpeg)
+![蒜蓉虾-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%92%9C%E8%93%89%E8%99%BE/./1.jpeg)
+![蒜蓉虾-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%92%9C%E8%93%89%E8%99%BE/./2.jpeg)
 
 ## 火候要点
 

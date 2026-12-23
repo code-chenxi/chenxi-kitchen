@@ -23,22 +23,22 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 - 生抽 5g
 - 白糖 2g
 - 淀粉 2g
-- 泡发好的海参![海参](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E6%B5%B7%E5%8F%82.jpeg)
+- 泡发好的海参![海参](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E6%B5%B7%E5%8F%82.jpeg)
 
 ## 步骤
 
 1. 葱白切成 1cm 的段，备用。
 2. 海参切成 1cm 的段，备用。
-3. 准备一个空碗，倒入 20g 蚝油， 10g 生抽， 2g 白糖，搅拌均匀。![料汁](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E9%85%B1%E6%B1%81.jpeg)
+3. 准备一个空碗，倒入 20g 蚝油， 10g 生抽， 2g 白糖，搅拌均匀。![料汁](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E9%85%B1%E6%B1%81.jpeg)
 4. 另一个空碗倒入淀粉，水，制备水淀粉，勾芡用。
 5. 热锅，锅内放入 20ml - 25ml 食用油。等待 10 秒让油温升高。
-6. 放入葱白，调*小火*，注意不要让葱白变焦。大概煎 3-5 分钟即可。![葱白](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E8%91%B1%E7%99%BD.jpeg)
+6. 放入葱白，调*小火*，注意不要让葱白变焦。大概煎 3-5 分钟即可。![葱白](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E8%91%B1%E7%99%BD.jpeg)
 7. 用筷子夹出葱白，放入盘中备用。
 8. 倒入调好的料汁，炒香，**等待 1 - 2 分钟** 。
 9. 放入切好的海参，翻炒 1 分钟
 10. 加入 100 ml 的水， 中小火， **等待 5 分钟**
 11. 等待锅中汤汁快干的时候，加入水淀粉，加入前面取出的葱白
-12. 在外观*呈粘稠状态*后关火，盛盘 ![葱烧海参-预览图-5](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82.jpeg)
+12. 在外观*呈粘稠状态*后关火，盛盘 ![葱烧海参-预览图-5](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/./%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82.jpeg)
 
 ## 火候要点
 

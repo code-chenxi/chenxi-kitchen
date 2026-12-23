@@ -40,10 +40,10 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 8. 中火蒸 45 分钟
 9. 拿个盘子倒盖在五花肉大碗中，将五花肉倒在盘子中
 
-![梅菜扣肉-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/./1.jpeg)
-![梅菜扣肉-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/./2.jpeg)
-![梅菜扣肉-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/./3.jpeg)
-![梅菜扣肉-预览图-4](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/./4.jpeg)
+![梅菜扣肉-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/./1.jpeg)
+![梅菜扣肉-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/./2.jpeg)
+![梅菜扣肉-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/./3.jpeg)
+![梅菜扣肉-预览图-4](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/./4.jpeg)
 
 ## 火候要点
 

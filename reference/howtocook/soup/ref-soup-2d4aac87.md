@@ -48,7 +48,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E7%
 4. 先下入玉米，放入胡椒粉，盖盖小火炖二十分钟，然后放入胡萝卜，盖盖继续小火炖四十分钟
 5. 调味很简单，出锅前三分钟，除了盐什么都不用放，最后撒上一把小葱花即可
 
-![玉米排骨汤-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/soup/%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4/./%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4.jpeg)
+![玉米排骨汤-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/soup/%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4/./%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4.jpeg)
 
 ## 火候要点
 

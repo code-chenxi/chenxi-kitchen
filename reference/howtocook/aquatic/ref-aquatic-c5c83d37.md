@@ -38,7 +38,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 3. 将鱼放进盆里，然后将大姜切片，大葱切段（随便切切就行了，主要是需要去腥味）
 4. 用吃奶的力气将大葱大姜里的汁水挤到盆中
 5. 加入 20g 盐，25g 料酒，然后给鲤鱼搓个澡，涂抹均匀
-6. ![腌制](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC/./%E8%85%8C%E5%88%B6.jpg)
+6. ![腌制](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC/./%E8%85%8C%E5%88%B6.jpg)
 
     （腌鱼时间越长，鱼腥味就越小，推荐腌 30 分钟以上）
 
@@ -56,7 +56,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 18. 开大火将锅烧热，然后倒入之前准备的料汁，大火烧开，转小火
 19. 加入调好的水淀粉，边倒边搅拌，然后 20 秒后关火
 20. 将熬好的糖醋汁用勺子均匀地浇在鱼身上，可以加点香菜或葱花点缀，糖醋鲤鱼就做好了
-21. ![糖醋鲤鱼-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC/./%E6%88%90%E5%93%81.jpg)
+21. ![糖醋鲤鱼-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC/./%E6%88%90%E5%93%81.jpg)
 
     这里的糖醋汁熬的有点稠了......
 

@@ -34,7 +34,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 8. 大火烙一分钟，打开盖子，将饼翻个面再烙一分钟
 9. 重复以上动作，完成饼的烙制
 
-![烙饼-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E7%83%99%E9%A5%BC/./%E6%88%90%E5%93%81.jpg)
+![烙饼-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E7%83%99%E9%A5%BC/./%E6%88%90%E5%93%81.jpg)
 
 ## 火候要点
 

@@ -66,7 +66,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 16. 最后撒上熟花生米，葱花，白芝麻，香菜
 17. 煮 5-6 分钟，美味即成。
 
-![烤鱼-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E6%B7%B7%E5%90%88%E7%83%A4%E9%B1%BC/./%E7%83%A4%E9%B1%BC.jpg)
+![烤鱼-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E6%B7%B7%E5%90%88%E7%83%A4%E9%B1%BC/./%E7%83%A4%E9%B1%BC.jpg)
 
 ## 火候要点
 

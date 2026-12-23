@@ -32,43 +32,43 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 
 1. 准备食材。
 
-    ![凉粉-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf2.jpg)
+    ![凉粉-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf2.jpg)
 
 2. 把豌豆淀粉和水各 100 克混合搅拌。
 
-    ![凉粉-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf3.jpg)
+    ![凉粉-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf3.jpg)
 
 3. 往锅中倒入 600g 水，大火煮开后转为小火。
 
-    ![凉粉-预览图-4](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf4.jpg)
+    ![凉粉-预览图-4](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf4.jpg)
 
 4. 倒入淀粉水，边倒边不断的搅拌，搅拌到浓稠且色泽均匀。
 
-    ![凉粉-预览图-5](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf5.jpg)
+    ![凉粉-预览图-5](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf5.jpg)
 
 5. 找一个容器，在容器中刷一层薄薄的食用油。
 
-    ![凉粉-预览图-6](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf6.jpg)
+    ![凉粉-预览图-6](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf6.jpg)
 
 6. 将煮好的淀粉倒入容器中冷藏 2-4 小时。
 
-    ![凉粉-预览图-7](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf7.jpg)
+    ![凉粉-预览图-7](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf7.jpg)
 
 7. 冷藏后取出，脱模，切条。
 
-    ![凉粉-预览图-8](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf8.jpg)
+    ![凉粉-预览图-8](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf8.jpg)
 
 8. 大蒜和小米辣剁成沫，放上 10g 辣椒粉，5g 花生碎，热油搅拌均匀。
 
-    ![凉粉-预览图-9](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf9.jpg)
+    ![凉粉-预览图-9](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf9.jpg)
 
 9. 再加入 10ml 酱油，10ml 醋，5g 白糖，3g 鸡精，3g 盐搅拌均匀。
 
-    ![凉粉-预览图-10](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf10.jpg)
+    ![凉粉-预览图-10](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf10.jpg)
 
 10. 将调味料倒在凉粉上，然后撒上香菜即可。
 
-    ![凉粉-预览图-11](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E5%87%89%E7%B2%89/./lf11.jpg)
+    ![凉粉-预览图-11](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E5%87%89%E7%B2%89/./lf11.jpg)
 
 ## 火候要点
 

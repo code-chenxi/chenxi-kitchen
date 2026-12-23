@@ -75,7 +75,7 @@ graph TD
 
 ### 成品
 
-![日式咖喱饭成品](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E6%97%A5%E5%BC%8F%E5%92%96%E5%96%B1%E9%A5%AD/./%E6%88%90%E5%93%81.jpg)
+![日式咖喱饭成品](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E6%97%A5%E5%BC%8F%E5%92%96%E5%96%B1%E9%A5%AD/./%E6%88%90%E5%93%81.jpg)
 
 ### 参考资料
 

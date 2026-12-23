@@ -404,6 +404,13 @@ watch(page, (p) => {
   if (p.name === 'ref-detail') { loadRefIndex(); loadRefDetail(p.slug) }
 }, { immediate: true })
 function openRef(r) { location.hash = `#/reference/${r.slug}` }
+function coverError(e, r) {
+  const img = e.target
+  if (!img.dataset.fb && r.coverFallback) { img.dataset.fb = '1'; img.src = r.coverFallback }
+  else img.replaceWith(Object.assign(document.createElement('div'), {
+    className: 'cover-fallback', innerHTML: `<span class="ph-icon">🍽</span><strong>${r.title}</strong><small>参考 · 图片暂时加载不出来</small>`,
+  }))
+}
 function issueUrl(r) {
   const title = encodeURIComponent(`[待尝试] ${r.title}`)
   const body = encodeURIComponent(
@@ -816,9 +823,17 @@ const cleanupClass = (c) => ({ 好洗: 'good', 一般: 'ok', 费劲: 'hard' })[c
             v-for="r in refPaged" :key="r.slug" class="card ref-card"
             @click="openRef(r)"
           >
+            <div class="cover">
+              <img v-if="r.cover" :src="r.cover" :alt="r.title" loading="lazy" decoding="async" @error="coverError($event, r)" />
+              <div v-else class="cover-fallback">
+                <span class="ph-icon">🍽</span>
+                <strong>{{ r.title }}</strong>
+                <small>参考 · 原文没配图</small>
+              </div>
+              <span class="badge ref-badge cover-badge">参考</span>
+            </div>
             <div class="card-body">
               <div class="ref-card-top">
-                <span class="badge ref-badge">参考</span>
                 <span class="ref-cat">{{ r.categoryLabel }}</span>
               </div>
               <h2><a :href="`#/reference/${r.slug}`" @click.stop>{{ r.title }}</a></h2>

@@ -42,7 +42,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/drink/%E5
 
 ### 成品
 
-![奇异果菠菜特调](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/drink/%E5%A5%87%E5%BC%82%E6%9E%9C%E8%8F%A0%E8%8F%9C%E7%89%B9%E8%B0%83/kiwi-example.jpg)
+![奇异果菠菜特调](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/drink/%E5%A5%87%E5%BC%82%E6%9E%9C%E8%8F%A0%E8%8F%9C%E7%89%B9%E8%B0%83/kiwi-example.jpg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

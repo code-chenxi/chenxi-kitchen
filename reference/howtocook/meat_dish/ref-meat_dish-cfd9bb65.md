@@ -69,8 +69,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 6. 倒入切成段的蒜苗翻炒 10 秒
 7. 出锅
 
-![回锅肉-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%9B%9E%E9%94%85%E8%82%89/./1.jpeg)
-![回锅肉-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%9B%9E%E9%94%85%E8%82%89/./2.jpeg)
+![回锅肉-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%9B%9E%E9%94%85%E8%82%89/./1.jpeg)
+![回锅肉-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%9B%9E%E9%94%85%E8%82%89/./2.jpeg)
 
 ## 火候要点
 

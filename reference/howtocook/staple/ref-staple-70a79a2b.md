@@ -39,7 +39,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 6. 加入准备好的矿泉水，再次翻炒 10 秒，待汤汁浓稠后，关火出锅装盘
 7. 撒上葱花即可完成
 
-  ![炒凉粉成品](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E7%82%92%E5%87%89%E7%B2%89/./chaoliangfen.jpg)
+  ![炒凉粉成品](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E7%82%92%E5%87%89%E7%B2%89/./chaoliangfen.jpg)
 
 ## 火候要点
 

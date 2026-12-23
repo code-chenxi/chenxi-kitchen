@@ -37,9 +37,9 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast
 
 - 芝士片、培根片、手抓饼直接淘宝购买即可
 
-![苏格兰蛋-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/breakfast/%E8%8B%8F%E6%A0%BC%E5%85%B0%E8%9B%8B/./egg2.png)
+![苏格兰蛋-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/breakfast/%E8%8B%8F%E6%A0%BC%E5%85%B0%E8%9B%8B/./egg2.png)
 
-![苏格兰蛋-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/breakfast/%E8%8B%8F%E6%A0%BC%E5%85%B0%E8%9B%8B/./egg3.png)
+![苏格兰蛋-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/breakfast/%E8%8B%8F%E6%A0%BC%E5%85%B0%E8%9B%8B/./egg3.png)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

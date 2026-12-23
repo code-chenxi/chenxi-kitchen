@@ -26,7 +26,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 2. 加入开水，倒入毛豆、话梅，水煮 20-30 分钟
 3. 起锅开吃
 
-![话梅煮毛豆-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%AF%9D%E6%A2%85%E7%85%AE%E6%AF%9B%E8%B1%86/./1.jpeg)
+![话梅煮毛豆-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%AF%9D%E6%A2%85%E7%85%AE%E6%AF%9B%E8%B1%86/./1.jpeg)
 
 ## 火候要点
 

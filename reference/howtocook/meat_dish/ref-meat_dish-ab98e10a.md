@@ -44,13 +44,13 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 9. 起锅，倒入汤汁，30 S 后倒入瘦肉块、凤梨块，充分翻炒后 出锅
 10. 摆上芝麻
 
-![荔枝肉-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./1.jpeg)
-![荔枝肉-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./2.jpeg)
-![荔枝肉-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./3.jpeg)
-![荔枝肉-预览图-4](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./4.jpeg)
-![荔枝肉-预览图-5](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./5.jpeg)
-![荔枝肉-预览图-6](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./6.jpeg)
-![荔枝肉-预览图-7](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./7.jpeg)
+![荔枝肉-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./1.jpeg)
+![荔枝肉-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./2.jpeg)
+![荔枝肉-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./3.jpeg)
+![荔枝肉-预览图-4](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./4.jpeg)
+![荔枝肉-预览图-5](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./5.jpeg)
+![荔枝肉-预览图-6](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./6.jpeg)
+![荔枝肉-预览图-7](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/./7.jpeg)
 
 ## 火候要点
 

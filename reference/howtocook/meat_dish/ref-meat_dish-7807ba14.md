@@ -37,12 +37,12 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 7. 继续煮 **5-7** 分钟，如果是非冷冻肉煮 5 分钟，冷冻肉煮 7 分钟
 8. 鸡胸肉大小会影响成熟时间，用筷子插入鸡胸肉，如果能轻松插入，代表鸡肉熟了。如果不熟需延长煮制时间
 
-![凉拌鸡丝焯水](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D/./%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D_%E7%84%AF%E6%B0%B4.jpg)
+![凉拌鸡丝焯水](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D/./%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D_%E7%84%AF%E6%B0%B4.jpg)
 
 9. 用凉白开水冲泡鸡胸肉，使鸡胸肉降至室温
 10. 顺着鸡胸肉纹理将鸡胸肉撕成细丝
 
-![凉拌鸡丝_细丝](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D/./%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D_%E6%92%95.jpg)
+![凉拌鸡丝_细丝](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D/./%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D_%E6%92%95.jpg)
 
 11. 准备一个碗
 12. 碗中加入准备好的麻油、生抽、香醋、白糖、盐

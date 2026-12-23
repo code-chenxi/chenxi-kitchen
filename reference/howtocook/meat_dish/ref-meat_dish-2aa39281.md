@@ -31,26 +31,26 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 1. 冬瓜去皮，切成 25cm 长 3cm 厚的片
 
-![冬瓜形状](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E5%86%AC%E7%93%9C%E5%BD%A2%E7%8A%B6.jpg)
+![冬瓜形状](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E5%86%AC%E7%93%9C%E5%BD%A2%E7%8A%B6.jpg)
 
 2. 将切好的冬瓜放入碗中，放入 15g 盐，将冬瓜抹匀，放置 10 分钟
 3. 放置冬瓜的同时，换个碗放入肉末，葱姜末， 5g 盐，淀粉 5g，胡椒粉，生抽，胡椒粉
 4. 使用筷子在肉末中进行顺时针搅拌，搅拌到食材颜色没有明显对比（约 2 分钟）
 5. 将腌制好的冬瓜（会变软）使用清水洗三遍
 
-![腌制好的冬瓜](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E8%85%8C%E5%88%B6%E5%A5%BD%E7%9A%84%E5%86%AC%E7%93%9C.jpg)
+![腌制好的冬瓜](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E8%85%8C%E5%88%B6%E5%A5%BD%E7%9A%84%E5%86%AC%E7%93%9C.jpg)
 
 6. 拿出 1 片冬瓜片卷起来，并把肉塞进去
 
-![卷肉](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E5%8D%B7%E8%82%89.jpg)
+![卷肉](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E5%8D%B7%E8%82%89.jpg)
 
 7. 放入碟子中摆到碟子的边缘
 
-![冬瓜酿肉-预览图-5](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E6%91%86%E7%9B%98.jpg)
+![冬瓜酿肉-预览图-5](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E6%91%86%E7%9B%98.jpg)
 
 8. 打入 1 个鸡蛋到中间圆圈处
 
-![打鸡蛋](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E6%89%93%E9%B8%A1%E8%9B%8B.jpg)
+![打鸡蛋](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%86%AC%E7%93%9C%E9%85%BF%E8%82%89/./%E6%89%93%E9%B8%A1%E8%9B%8B.jpg)
 
 9. 放入普通铁锅中水烧开后，蒸 15 分钟，盖上锅盖
 10. 开盖，取出蒸好的冬瓜酿肉

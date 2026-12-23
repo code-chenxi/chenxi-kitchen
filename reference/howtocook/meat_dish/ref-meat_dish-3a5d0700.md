@@ -39,8 +39,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 6. 加入生抽、老抽、蚝油，中火煮 20 分钟
 7. 开锅，大火烧汁，端盘
 
-![徽派红烧肉-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%BE%BD%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89/./1.jpeg)
-![徽派红烧肉-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%BE%BD%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89/./2.jpeg)
+![徽派红烧肉-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%BE%BD%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89/./1.jpeg)
+![徽派红烧肉-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%BE%BD%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89/./2.jpeg)
 
 ## 火候要点
 

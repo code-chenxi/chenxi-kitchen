@@ -38,7 +38,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 6. 准备一个小碗，加入蒜末、香醋、白砂糖、鱼露、番茄酱、葱花、芝麻搅拌均匀，倒入 5 ml 热油
 7. 将汤汁浇灌入排骨，在充分搅拌后倒入盘中
 
-![醉排骨-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E9%86%89%E6%8E%92%E9%AA%A8/./1.jpeg)
+![醉排骨-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E9%86%89%E6%8E%92%E9%AA%A8/./1.jpeg)
 
 ## 火候要点
 

@@ -54,7 +54,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/drink/%E9
 - 发酵失败常见原因：温度过高、米饭太热时拌入酒曲、容器未清洁干净或进水进油
 - 可搭配汤圆、蛋花、枸杞等加热食用，但注意不要煮沸时间过长以免酒香散失
 - 酒酿汁可用于制作酒酿米糕、酒酿饼等，还可以用作调料为肥牛饭、照烧汁增添风味
-![酒酿米糕](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/drink/%E9%85%92%E9%85%BF%E9%86%AA%E7%B3%9F/./%E9%85%92%E9%85%BF%E7%B1%B3%E7%B3%95.jpeg)
+![酒酿米糕](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/drink/%E9%85%92%E9%85%BF%E9%86%AA%E7%B3%9F/./%E9%85%92%E9%85%BF%E7%B1%B3%E7%B3%95.jpeg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

@@ -72,7 +72,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 11. 淀粉 10g 加 50g 清水调成水淀粉，加入锅中，翻炒均匀，收汁到自己想要的浓度
 12. 关火，淋入芝麻油 10g 与油泼辣子 5g 再翻炒 10s，即可出锅
 
-![宫保鸡丁](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81/./%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81.jpg)
+![宫保鸡丁](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81/./%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81.jpg)
 
 ## 火候要点
 

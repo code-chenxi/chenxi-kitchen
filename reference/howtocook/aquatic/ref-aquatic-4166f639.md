@@ -45,7 +45,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 6. 收汁（过滤后倒回锅里收浓，放葱油 ） 汤汁剩余 1/4 时。
 7. 浇汁
 8. 完成
-9. ![油焖大虾-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE/./%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE.jpg)
+9. ![油焖大虾-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE/./%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE.jpg)
 10. 开吃✅
 
 ## 火候要点

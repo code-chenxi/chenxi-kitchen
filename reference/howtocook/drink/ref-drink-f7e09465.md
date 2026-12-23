@@ -46,7 +46,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/drink/%E9
 
 ### 成品
 
-![金汤力-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/drink/%E9%87%91%E6%B1%A4%E5%8A%9B/./gin-tonic.jpg)
+![金汤力-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/drink/%E9%87%91%E6%B1%A4%E5%8A%9B/./gin-tonic.jpg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

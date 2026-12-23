@@ -44,11 +44,11 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 3. 冷水锅中加入猪蹄、大葱段、姜片、料酒，焯水十分钟，撇去浮沫，捞出洗干净备用
 4. 高压锅中放入猪蹄、当归、白芷、白胡椒粉、姜片，上汽后压三十分钟，放入白芸豆，再压十分钟，这个时候如果汤底是奶白色，那么恭喜是正确的（如果中途需要加水，只能加热水）
 
-![老妈蹄花-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%80%81%E5%A6%88%E8%B9%84%E8%8A%B1/./result1.jpg)
+![老妈蹄花-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%80%81%E5%A6%88%E8%B9%84%E8%8A%B1/./result1.jpg)
 
 5. 揭盖后加入盐、鸡精、葱花调味
 6. 调制灵魂汁子：放入葱、蒜、小米椒，白胡椒粉、生抽、香醋、油泼辣子、花椒油、猪蹄原汤
-  ![老妈蹄花-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E8%80%81%E5%A6%88%E8%B9%84%E8%8A%B1/./result2.jpg)
+  ![老妈蹄花-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E8%80%81%E5%A6%88%E8%B9%84%E8%8A%B1/./result2.jpg)
 7. 灵魂汁子，浇给
 
 ## 火候要点

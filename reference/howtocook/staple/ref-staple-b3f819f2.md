@@ -37,7 +37,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 3. 青椒切成菱形块
 4. 生鸡蛋打入一个小碗并打散，如果鸡蛋有点腥味可以加 2g 白醋去腥
 
-![食材预处理](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%8C%82%E9%9D%A2/./pretreatFood.jpg)
+![食材预处理](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%8C%82%E9%9D%A2/./pretreatFood.jpg)
 
 ## 步骤
 
@@ -47,7 +47,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 2. 待油温到七成热时（手掌隔大概 10cm，能感觉到热），倒入蛋液快速划散
 3. 鸡蛋滑到凝固后，一点不会有蛋液了后倒入小碗备用，此处留一些底油
 
-![炒熟的鸡蛋](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%8C%82%E9%9D%A2/./fryEgg.jpg)
+![炒熟的鸡蛋](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%8C%82%E9%9D%A2/./fryEgg.jpg)
 > 鸡蛋没有拍照用网图来代替吧
 
 ### 制作西红柿鸡蛋臊子
@@ -59,7 +59,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 5. 煮沸后加入炒好的鸡蛋，加入蚝油 5g 或者 2g 鸡精用于提鲜
 6. 中小火收汁，期间要搅拌防止粘锅，收汁到下图后加一点葱花（剩下的葱绿部分）和香油（不加也可以），臊子制作完成
 
-![西红柿鸡蛋臊子](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%8C%82%E9%9D%A2/./tomato.jpg)
+![西红柿鸡蛋臊子](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%8C%82%E9%9D%A2/./tomato.jpg)
 
 ### 最后煮面条
 
@@ -69,7 +69,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 4. 煮沸后看面条两侧是否呈透明状，透明状则熟了
 5. 捞面到臊子碗中，拌面即可啦~
 
-![西红柿鸡蛋面](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%8C%82%E9%9D%A2/./tomatoNoodle.jpg)
+![西红柿鸡蛋面](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%8C%82%E9%9D%A2/./tomatoNoodle.jpg)
 
 ## 火候要点
 

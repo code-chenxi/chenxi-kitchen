@@ -27,8 +27,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/%E
 2. 黄瓜、萝卜 切成小条
 3. 将荞麦面、黄瓜、萝卜放入盘子，放上老干妈，搅拌
 
-![酱拌荞麦面-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2/./1.jpeg)
-![酱拌荞麦面-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/staple/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2/./2.jpeg)
+![酱拌荞麦面-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2/./1.jpeg)
+![酱拌荞麦面-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/staple/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2/./2.jpeg)
 
 ## 火候要点
 

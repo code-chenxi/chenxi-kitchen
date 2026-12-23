@@ -88,11 +88,11 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 
 ### 酿菜图鉴
 
-![苦瓜酿](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E8%8B%A6%E7%93%9C%E9%85%BF.png)
-![茄子酿](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E8%8C%84%E5%AD%90%E9%85%BF.png)
-![竹笋酿](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E7%AB%B9%E7%AC%8B%E9%85%BF.png)
-![油豆腐酿](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E6%B2%B9%E8%B1%86%E8%85%90%E9%85%BF.png)
-![南瓜花酿](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E5%8D%97%E7%93%9C%E8%8A%B1%E9%85%BF.png)
+![苦瓜酿](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E8%8B%A6%E7%93%9C%E9%85%BF.png)
+![茄子酿](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E8%8C%84%E5%AD%90%E9%85%BF.png)
+![竹笋酿](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E7%AB%B9%E7%AC%8B%E9%85%BF.png)
+![油豆腐酿](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E6%B2%B9%E8%B1%86%E8%85%90%E9%85%BF.png)
+![南瓜花酿](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%A1%82%E6%9E%97%E5%8D%81%E5%85%AB%E9%85%BF/./%E5%8D%97%E7%93%9C%E8%8A%B1%E9%85%BF.png)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

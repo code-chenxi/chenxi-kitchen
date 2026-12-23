@@ -37,8 +37,8 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 5. 大火煮 30 分钟，加入老抽上色，再煮 10 分钟
 6. 起锅摆盘
 
-![酱排骨-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E9%85%B1%E6%8E%92%E9%AA%A8/./1.jpeg)
-![酱排骨-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E9%85%B1%E6%8E%92%E9%AA%A8/./2.jpeg)
+![酱排骨-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E9%85%B1%E6%8E%92%E9%AA%A8/./1.jpeg)
+![酱排骨-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E9%85%B1%E6%8E%92%E9%AA%A8/./2.jpeg)
 
 ## 火候要点
 

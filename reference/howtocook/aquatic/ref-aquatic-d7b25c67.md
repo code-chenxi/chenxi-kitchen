@@ -32,9 +32,9 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%
 3. 往大碗中打入 2 个 鸡蛋，继续搅拌
 4. 起锅烧油，倒入碗中蛏子，煎炸至单面金黄后，翻面继续煎炸
 
-![蛏抱蛋-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./1.jpeg)
-![蛏抱蛋-预览图-2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./2.jpeg)
-![蛏抱蛋-预览图-3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./3.jpeg)
+![蛏抱蛋-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./1.jpeg)
+![蛏抱蛋-预览图-2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./2.jpeg)
+![蛏抱蛋-预览图-3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/./3.jpeg)
 
 ## 火候要点
 

@@ -43,24 +43,24 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 1. 先把辅料备好：
 
   - 碗 1：姜切成 1.5cm\*1.5cm 的小块，半头蒜剥好皮，如果有小米辣切成 1cm 小段
-    ![碗 1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%971.jpeg)
+    ![碗 1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%971.jpeg)
   - 碗 2：放入 2 片香叶，0.5g 花椒，2 个八角，3 个干辣椒，3 个丁香， 2 片甘草
-    ![碗 2](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%972.jpeg)
+    ![碗 2](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%972.jpeg)
   - 碗 3: 放入 2 块南乳
-    ![碗 3](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%973.jpeg)
+    ![碗 3](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%973.jpeg)
   - 碗 4: 放入 15g 豆瓣酱
-    ![碗 4](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%974.jpeg)
+    ![碗 4](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%974.jpeg)
   - 碗 5: 放入 10g 冰糖
-    ![碗 5](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%975.jpeg)
+    ![碗 5](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%975.jpeg)
   - 碗 6：倒入花雕酒 10g 和白酒 10g
-    ![碗 6](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%976.jpeg)
+    ![碗 6](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%976.jpeg)
   - 碗 7：加入 50g 柱候酱，20g 蚝油，20g 叉烧酱，5g 老抽，60g 生抽
-    ![碗 7](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%977.jpeg)
+    ![碗 7](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%A2%977.jpeg)
 
 2. 牛肉不用切，直接冷水下锅，开大火焯水，水沸腾时将牛肉捞出
-  ![牛腩焯水](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%89%9B%E8%85%A9%E7%84%AF%E6%B0%B4.jpeg)
+  ![牛腩焯水](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%89%9B%E8%85%A9%E7%84%AF%E6%B0%B4.jpeg)
 3. 冲洗牛肉表面的杂质后，切成 4cm\*4cm\*4cm 的大块，控干水后放入碗中备用
-  ![牛腩切块](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%89%9B%E8%85%A9%E5%88%87%E5%9D%97.jpeg)
+  ![牛腩切块](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%89%9B%E8%85%A9%E5%88%87%E5%9D%97.jpeg)
 4. 大火，热锅下油，把碗 1（姜、蒜、小米辣）倒入锅中，炒香
 5. 中小火，倒入碗 2（香料），翻炒均匀，大概 30 秒
 6. 中小火，放入碗 3（南乳），用锅铲把南乳压碎
@@ -69,9 +69,9 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 9. 中小火，下入牛腩，炒至牛肉上色
 10. 大火，沿锅边淋入碗 6（酒），快速翻炒，炒至牛肉表面略微焦褐
 11. 倒入碗 7（酱料），快速翻炒，留意底层汁水，炒至不停冒小气泡，汤汁略微浓稠
-  ![牛腩此时可开始炖煮](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%89%9B%E8%85%A9%E6%AD%A4%E6%97%B6%E5%8F%AF%E5%BC%80%E5%A7%8B%E7%82%96%E7%85%AE.jpeg)
+  ![牛腩此时可开始炖煮](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%89%9B%E8%85%A9%E6%AD%A4%E6%97%B6%E5%8F%AF%E5%BC%80%E5%A7%8B%E7%82%96%E7%85%AE.jpeg)
 12. 将锅内全部食材转移至另一个炖煮锅或高压锅，加水淹过食材
-  ![牛腩入锅](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%89%9B%E8%85%A9%E5%85%A5%E9%94%85.jpeg)
+  ![牛腩入锅](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E7%89%9B%E8%85%A9%E5%85%A5%E9%94%85.jpeg)
 13. 根据使用的锅来选择炖肉的时间：
 
   - a. 普通炖煮锅：小火炖煮 3 个小时
@@ -80,10 +80,10 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 14. 时间到后开盖调味，如果不够咸加盐或生抽（少量加，不断尝味道，直到合适），不够甜则同理加糖
 15. 调好味道后便可以把牛腩先捞出
 16. 如果要吃萝卜土豆，则削皮切成 2cm 厚片倒入锅中煮 10 - 15 分钟（或煮至想要吃的口感），如果是高压锅则在加压煮 5 分钟
-  ![土豆切片](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E5%9C%9F%E8%B1%86%E5%88%87%E7%89%87.jpeg)
+  ![土豆切片](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E5%9C%9F%E8%B1%86%E5%88%87%E7%89%87.jpeg)
 17. 煮好后捞出萝卜土豆和牛腩放一起
 18. 把汤汁过滤淋入碗中
-  ![过滤汤汁](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E8%BF%87%E6%BB%A4%E6%B1%A4%E6%B1%81.jpeg)
+  ![过滤汤汁](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/./%E8%BF%87%E6%BB%A4%E6%B1%A4%E6%B1%81.jpeg)
 
 ## 火候要点
 

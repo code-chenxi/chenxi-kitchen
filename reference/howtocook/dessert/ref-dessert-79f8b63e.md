@@ -130,23 +130,23 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/dessert/%
 - 温度对糖融于水的速率以及溶解度影响较大，刚从冰箱拿出的蛋清不易打发。但温度较低的鸡蛋容易分离蛋清蛋黄，建议分离后恢复室温再进行打发。
 - 一些参考图片
 
-  ![配方](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./IMG_1516.jpg)
+  ![配方](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./IMG_1516.jpg)
 
-  ![筛子分离蛋黄](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08606.jpg)
+  ![筛子分离蛋黄](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08606.jpg)
 
-  ![手动分蛋黄](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08608.jpg)
+  ![手动分蛋黄](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08608.jpg)
 
-  ![蛋黄](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08612.jpg)
+  ![蛋黄](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08612.jpg)
 
-  ![打发蛋白](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./IMG_0269.jpg)
+  ![打发蛋白](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./IMG_0269.jpg)
 
-  ![倒入模具](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08618.jpg)
+  ![倒入模具](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08618.jpg)
 
-  ![预热烤箱](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08621.jpg)
+  ![预热烤箱](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08621.jpg)
 
-  ![烤制](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08627.jpg)
+  ![烤制](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08627.jpg)
 
-  ![戚风蛋糕-预览图-9](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08716.jpg)
+  ![戚风蛋糕-预览图-9](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/dessert/%E6%88%9A%E9%A3%8E%E8%9B%8B%E7%B3%95/./DSC08716.jpg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

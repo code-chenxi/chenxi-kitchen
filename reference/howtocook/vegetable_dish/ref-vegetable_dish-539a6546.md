@@ -35,7 +35,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 4. 汤水重新烧开后，加入水淀粉，沿一个方向搅拌 2 圈
 5. 加入鸡精、盐、香葱，30 S 后起锅
 
-![西红柿豆腐汤羹-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9/./1.jpeg)
+![西红柿豆腐汤羹-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9/./1.jpeg)
 
 ## 火候要点
 

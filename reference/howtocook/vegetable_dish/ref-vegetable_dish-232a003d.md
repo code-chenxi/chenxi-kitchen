@@ -49,7 +49,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable
 **可以改进的环节：**
 第一次用刀划口子的时候，可以直接将茄子竖直切成两半，然后切割出纹路后涂抹上酱料
 
-![烤茄子-预览图-1](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/vegetable_dish/%E7%83%A4%E8%8C%84%E5%AD%90/./%E7%83%A4%E8%8C%84%E5%AD%90.jpg)
+![烤茄子-预览图-1](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/vegetable_dish/%E7%83%A4%E8%8C%84%E5%AD%90/./%E7%83%A4%E8%8C%84%E5%AD%90.jpg)
 
 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。
 

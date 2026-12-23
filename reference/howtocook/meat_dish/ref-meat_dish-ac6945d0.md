@@ -35,7 +35,7 @@ source_url: https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish
 1. 给鸡爪剪去指甲。如果买的鸡爪只有脚掌部分，对半切开即可。 如果是整只鸡爪，需要去骨。清水洗干净。
 2. 鸡爪冷水下锅，葱姜料酒焯水，水开，撇去浮沫。
 3. 加入香叶、八角、生抽、老抽，盖盖小火慢煮三十分钟。
-  ![煮鸡爪](https://raw.githubusercontent.com/Anduin2017/HowToCook/master/dishes/meat_dish/%E9%A6%99%E8%BE%A3%E9%B8%A1%E7%88%AA%E7%85%B2/./result1.jpg)
+  ![煮鸡爪](https://cdn.jsdelivr.net/gh/Anduin2017/HowToCook@master/dishes/meat_dish/%E9%A6%99%E8%BE%A3%E9%B8%A1%E7%88%AA%E7%85%B2/./result1.jpg)
 4. 捞出鸡爪，留一碗鸡汤备用。
 5. 起锅烧油，用小火炒香姜末、蒜末、小米椒，能吃辣再放点辣椒面。加入生抽、老抽、蚝油、五香粉、盐，炒出酱香味。
 6. 放入鸡爪，放一点盐调味，翻炒一两分钟，再倒入鸡汤，边炒边搅动。
