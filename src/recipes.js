@@ -47,7 +47,10 @@ function firstParagraph(body) {
   for (const block of body.split(/\n\n+/)) {
     const t = block.trim()
     if (!t || t.startsWith('#') || t.startsWith('>') || t.startsWith('![')) continue
-    return t.replace(/\*\*/g, '')
+    return t
+      .replace(/\*\*/g, '')
+      .replace(/20\d\d-\d\d-\d\d[^。]*。?/g, '')
+      .trim()
   }
   return ''
 }
@@ -152,7 +155,15 @@ export function renderBody(recipe, { omitSteps = false } = {}) {
     md = md.replace(/##\s*步骤\s*\n[\s\S]*?(?=\n##\s|$)/, '\n<!--STEPS-->\n')
   }
   md = md.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => `![${alt}](${assetUrl(src)})`)
-  const html = marked.parse(md)
+  const renderer = new marked.Renderer()
+  renderer.heading = ({ tokens, depth }) => {
+    const text = tokens.map((t) => t.raw || '').join('')
+    const inner = marked.parseInline(text)
+    return depth === 2
+      ? `<h2 id="${sectionId(text)}">${inner}</h2>\n`
+      : `<h${depth}>${inner}</h${depth}>\n`
+  }
+  const html = marked.parse(md, { renderer })
   if (!omitSteps) return { before: html, after: '' }
   const [before, after] = html.split('<!--STEPS-->')
   return { before: before || '', after: after || '' }
@@ -162,4 +173,19 @@ export function searchText(recipe) {
   return [recipe.title, recipe.tags.join(' '), recipe.excerpt, recipe.body]
     .join(' ')
     .toLowerCase()
+}
+
+// 详情目录：正文二级标题 -> 锚点 id
+const SECTION_IDS = {
+  食材: 'sec-ingredients', 准备: 'sec-prep', 步骤: 'sec-steps',
+  火候要点: 'sec-tips', 调味修正记录: 'sec-fixes', 下次改进: 'sec-next',
+}
+export function sectionId(text) {
+  return SECTION_IDS[text.trim()] || 'sec-' + text.trim().replace(/\s+/g, '-')
+}
+export function tocOf(recipe) {
+  return [...recipe.body.matchAll(/^##\s+(.+)$/gm)].map((m) => ({
+    text: m[1].trim(),
+    id: sectionId(m[1]),
+  }))
 }
