@@ -24,6 +24,8 @@
 ### 最近做过
 
 <!-- 按最近一次做的日期倒序：菜名链接 — 日期，评分 -->
+- [蜜汁排骨](recipes/honey-glazed-ribs.md) — 2026-12-25，评分待打
+- [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) — 2026-12-25，评分待打
 - [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md) — 2026-12-22，评分待打
 
 ### 已实测的招牌
@@ -35,17 +37,19 @@
 
 <!-- 含腌制/准备在内 30 分钟能开饭的 -->
 - [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md) — 约 30 分钟（含腌制 15 分钟）
+- [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) — 约 10 分钟
 
 ### 下饭菜
 
 - [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md)
+- [蜜汁排骨](recipes/honey-glazed-ribs.md)
 - [家常油爆虾](recipes/oil-blasted-shrimp.md)（待尝试）
 - [蒜香鸡翅](recipes/garlic-chicken-wings.md)（待尝试）
 
 ### 清淡好洗
 
 <!-- 油少、锅好刷、碗好洗的 -->
-- 暂无，等第一道清淡菜入仓
+- [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) — 不放蒜不放生抽，清爽好洗
 
 ### 待尝试
 
@@ -57,6 +61,8 @@
 
 | 菜名 | 标签 | 耗时 | 状态 | 做过 | 评分 | 最近一次 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [蜜汁排骨](recipes/honey-glazed-ribs.md) | 猪肉 · 炖 · 下饭菜 · 咸甜口 | 约 40 分钟 | 已实测 | 1 次 | 待打 | 2026-12-25 |
+| [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) | 炒 · 快手菜 · 清淡好洗 | 约 10 分钟 | 已实测 | 1 次 | 待打 | 2026-12-25 |
 | [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md) | 鸡肉 · 煎 · 下饭菜 · 咸甜口 | 约 30 分钟 | 已实测 | 1 次 | 待打 | 2026-12-22 |
 | [家常油爆虾](recipes/oil-blasted-shrimp.md) | 虾 · 炸炒 · 本帮菜 · 咸甜口 | 约 20 分钟 | 待尝试 | 0 次 | — | — |
 | [蒜香鸡翅](recipes/garlic-chicken-wings.md) | 鸡翅 · 煎 · 下饭菜 · 蒜香 | 约 40 分钟 | 待尝试 | 0 次 | — | — |
