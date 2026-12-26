@@ -24,6 +24,8 @@
 ### 最近做过
 
 <!-- 按最近一次做的日期倒序：菜名链接 — 日期，评分 -->
+- [酸汤肥牛](recipes/sour-soup-beef.md) — 2026-12-26，评分待打
+- [洋葱孜然肉片](recipes/cumin-pork-onion.md) — 2026-12-26，评分待打
 - [蜜汁排骨](recipes/honey-glazed-ribs.md) — 2026-12-25，评分待打
 - [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) — 2026-12-25，评分待打
 - [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md) — 2026-12-22，评分待打
@@ -38,9 +40,13 @@
 <!-- 含腌制/准备在内 30 分钟能开饭的 -->
 - [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md) — 约 30 分钟（含腌制 15 分钟）
 - [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) — 约 10 分钟
+- [酸汤肥牛](recipes/sour-soup-beef.md) — 约 20 分钟
+- [洋葱孜然肉片](recipes/cumin-pork-onion.md) — 约 25 分钟（含腌制）
 
 ### 下饭菜
 
+- [酸汤肥牛](recipes/sour-soup-beef.md)
+- [洋葱孜然肉片](recipes/cumin-pork-onion.md)
 - [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md)
 - [蜜汁排骨](recipes/honey-glazed-ribs.md)
 - [家常油爆虾](recipes/oil-blasted-shrimp.md)（待尝试）
@@ -61,6 +67,8 @@
 
 | 菜名 | 标签 | 耗时 | 状态 | 做过 | 评分 | 最近一次 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [酸汤肥牛](recipes/sour-soup-beef.md) | 汤菜 · 酸辣 · 下饭菜 | 约 20 分钟 | 已实测 | 1 次 | 待打 | 2026-12-26 |
+| [洋葱孜然肉片](recipes/cumin-pork-onion.md) | 炒 · 下饭菜 · 孜然 | 约 25 分钟 | 已实测 | 1 次 | 待打 | 2026-12-26 |
 | [蜜汁排骨](recipes/honey-glazed-ribs.md) | 猪肉 · 炖 · 下饭菜 · 咸甜口 | 约 40 分钟 | 已实测 | 1 次 | 待打 | 2026-12-25 |
 | [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) | 炒 · 快手菜 · 清淡好洗 | 约 10 分钟 | 已实测 | 1 次 | 待打 | 2026-12-25 |
 | [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md) | 鸡肉 · 煎 · 下饭菜 · 咸甜口 | 约 30 分钟 | 已实测 | 1 次 | 待打 | 2026-12-22 |
