@@ -10,6 +10,7 @@ status: 已实测
 times_cooked: 1
 rating:
 last_cooked: 2026-12-26
+cover: ../assets/sour-soup-beef/soup-tofu.jpg
 ---
 
 # 酸汤肥牛
@@ -27,6 +28,8 @@ last_cooked: 2026-12-26
 - 料酒 1 勺（焯肥牛）
 - 葱花、干辣椒段、花椒 少许（泼油，可选）
 
+![食材：肥牛卷、金针菇、绿豆芽、金酸汤酱、绢豆腐](../assets/sour-soup-beef/ingredients.jpg)
+
 ## 准备
 
 1. 金针菇切根撕小束，绿豆芽冲洗沥干，黑木耳摘硬根蒂、大的撕小块。
@@ -34,10 +37,16 @@ last_cooked: 2026-12-26
 
 ## 步骤
 
+![金针菇和绿豆芽洗净](../assets/sour-soup-beef/washed-vegetables.jpg)
+
 1. **焯配菜**：水开下豆芽和金针菇，焯 1 分钟捞出沥干，铺大碗底，不回锅。
 2. **焯肥牛**：同一锅水加料酒，水再开下肥牛卷，变色立刻捞（约 10 秒），待用。
 3. **煮酸汤**：1 小包金酸汤酱 + 约 400g 水煮开，先下黑木耳煮 3–4 分钟（必须煮透）。
+![酸汤煮黑木耳](../assets/sour-soup-beef/soup-fungus.jpg)
+
 4. **下豆腐**：绢豆腐滑入汤里，转小火 2 分钟，别搅动。
+![绢豆腐下锅，小火别搅](../assets/sour-soup-beef/soup-tofu.jpg)
+
 5. **下肥牛收尾**：下焯好的肥牛，再次煮开立刻关火，整锅浇到配菜碗里，撒葱花，泼一勺热油。
 
 ## 火候要点

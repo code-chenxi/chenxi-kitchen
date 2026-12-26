@@ -10,6 +10,7 @@ status: 已实测
 times_cooked: 1
 rating:
 last_cooked: 2026-12-26
+cover: ../assets/cumin-pork-onion/combined.jpg
 ---
 
 # 洋葱孜然肉片
@@ -36,17 +37,29 @@ last_cooked: 2026-12-26
 - 辣椒粉 半勺（可选）
 - 盐 小半勺、生抽 1 勺、糖 小半勺（回锅补味量，下次提前给足）
 
+![梅花肉，雪花纹路](../assets/cumin-pork-onion/meat-board.jpg)
+
 ## 准备
 
 1. 梅花肉逆纹理切薄片（2–3 毫米），太厚的肥边修掉一半，粗白筋修掉。肉软滑可先冷冻 20 分钟再切。
 2. 肉片加腌料抓匀到发黏、无干粉，淋半勺油封一下，腌 15 分钟。
 3. 紫洋葱切粗丝，别太细。
 
+![肉片切好](../assets/cumin-pork-onion/cut-meat.jpg)
+
+![腌好的肉片，表面湿润发黏](../assets/cumin-pork-onion/marinated.jpg)
+
+![紫洋葱切粗丝](../assets/cumin-pork-onion/onion.jpg)
+
 ## 步骤
 
 1. **炒肉**：锅擦干烧热，下油约 3 勺，肉片摊开别堆，等 30 秒定型再大火划散，全部变色、边缘微焦盛出（约 1.5–2 分钟，电炒锅火力慢多给一点）。
+![肉片变色、边缘微焦，盛出](../assets/cumin-pork-onion/frying-meat.jpg)
+
 2. **炒洋葱**：留底油，中火炒洋葱丝 2–3 分钟，变软发透、边缘微焦、甜味出来，别炒出水。
 3. **回锅调味**：肉回锅大火，撒孜然粉 4 勺、辣椒粉，快速翻炒约 1 分钟裹匀；尝味补盐，撒葱花白芝麻出锅。
+
+![肉和洋葱回锅裹孜然](../assets/cumin-pork-onion/combined.jpg)
 
 ## 火候要点
 
