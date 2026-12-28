@@ -24,6 +24,8 @@
 ### 最近做过
 
 <!-- 按最近一次做的日期倒序：菜名链接 — 日期，评分 -->
+- [水煮肉片](recipes/spicy-boiled-pork.md) — 2026-12-28，评分待打
+- [荷塘小炒](recipes/lotus-pond-stir-fry.md) — 2026-12-28，评分待打
 - [酸汤肥牛](recipes/sour-soup-beef.md) — 2026-12-26，评分待打
 - [洋葱孜然肉片](recipes/cumin-pork-onion.md) — 2026-12-26，评分待打
 - [蜜汁排骨](recipes/honey-glazed-ribs.md) — 2026-12-25，评分待打
@@ -42,9 +44,11 @@
 - [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) — 约 10 分钟
 - [酸汤肥牛](recipes/sour-soup-beef.md) — 约 20 分钟
 - [洋葱孜然肉片](recipes/cumin-pork-onion.md) — 约 25 分钟（含腌制）
+- [荷塘小炒](recipes/lotus-pond-stir-fry.md) — 约 15 分钟
 
 ### 下饭菜
 
+- [水煮肉片](recipes/spicy-boiled-pork.md)
 - [酸汤肥牛](recipes/sour-soup-beef.md)
 - [洋葱孜然肉片](recipes/cumin-pork-onion.md)
 - [洋葱照烧鸡腿排](recipes/teriyaki-onion-chicken-thigh.md)
@@ -56,6 +60,7 @@
 
 <!-- 油少、锅好刷、碗好洗的 -->
 - [荷兰豆炒腊肠](recipes/snow-peas-sausage.md) — 不放蒜不放生抽，清爽好洗
+- [荷塘小炒](recipes/lotus-pond-stir-fry.md) — 脆甜清爽，配麻辣菜解辣
 
 ### 待尝试
 
@@ -67,6 +72,8 @@
 
 | 菜名 | 标签 | 耗时 | 状态 | 做过 | 评分 | 最近一次 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [水煮肉片](recipes/spicy-boiled-pork.md) | 猪肉 · 水煮 · 麻辣 · 下饭菜 | 约 40 分钟（含腌制） | 已实测 | 1 次 | 待打 | 2026-12-28 |
+| [荷塘小炒](recipes/lotus-pond-stir-fry.md) | 素菜 · 清爽 · 快手菜 | 约 15 分钟 | 已实测 | 1 次 | 待打 | 2026-12-28 |
 | [酸汤肥牛](recipes/sour-soup-beef.md) | 汤菜 · 酸辣 · 下饭菜 | 约 20 分钟 | 已实测 | 1 次 | 待打 | 2026-12-26 |
 | [洋葱孜然肉片](recipes/cumin-pork-onion.md) | 炒 · 下饭菜 · 孜然 | 约 25 分钟 | 已实测 | 1 次 | 待打 | 2026-12-26 |
 | [蜜汁排骨](recipes/honey-glazed-ribs.md) | 猪肉 · 炖 · 下饭菜 · 咸甜口 | 约 40 分钟 | 已实测 | 1 次 | 待打 | 2026-12-25 |
